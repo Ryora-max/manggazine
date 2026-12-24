@@ -112,6 +112,8 @@ function AdminPanel({ onLogout }: { onLogout: () => void }) {
   const [saving, setSaving] = useState(false);
   const [previewHtml, setPreviewHtml] = useState("");
   const [gambar, setGambar] = useState<string | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState("");
 
   const formRef = useRef<HTMLFormElement>(null);
   const isiRef = useRef<HTMLTextAreaElement>(null);
@@ -319,17 +321,54 @@ function AdminPanel({ onLogout }: { onLogout: () => void }) {
               <input className="input" id="f-tags" name="tags" type="text" placeholder="zine, lapak buku, indramayu" />
             </div>
             <fieldset className="admin-upload">
-              <legend className="field-label">Gambar utama (URL)</legend>
+              <legend className="field-label">Gambar utama</legend>
               <div className="admin-row">
                 <div className="field">
-                  <label className="field-label" htmlFor="f-gambar-url">URL Gambar</label>
-                  <input className="input" id="f-gambar-url" name="gambar" type="url" placeholder="https://..." value={gambar || ""} onChange={(e) => setGambar(e.target.value)} />
+                  <label className="field-label" htmlFor="f-file">Unggah gambar</label>
+                  <input
+                    className="input admin-file"
+                    id="f-file"
+                    name="file"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/gif"
+                    disabled={uploading}
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      setUploading(true);
+                      setUploadError("");
+                      try {
+                        const fd = new FormData();
+                        fd.append("file", file);
+                        const res = await fetch("/api/upload", { method: "POST", body: fd });
+                        const data = await res.json();
+                        if (!data.ok) throw new Error(data.error || "Gagal unggah.");
+                        setGambar(data.url);
+                      } catch (err: any) {
+                        setUploadError(err.message || "Gagal unggah gambar.");
+                      } finally {
+                        setUploading(false);
+                        e.target.value = "";
+                      }
+                    }}
+                  />
+                  {uploading && <p className="form-note mono" role="status">Mengunggah…</p>}
+                  {uploadError && <p className="field-error" role="alert">{uploadError}</p>}
                 </div>
               </div>
               {gambar && (
                 <div className="admin-preview">
                   <img src={gambar} alt="Pratinjau gambar" width={480} height={320} />
-                  <button className="btn btn-sm btn-outline" type="button" onClick={() => setGambar(null)}>Hapus gambar</button>
+                  <button
+                    className="btn btn-sm btn-outline"
+                    type="button"
+                    onClick={async () => {
+                      try { await fetch("/api/upload", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: gambar }) }); } catch {}
+                      setGambar(null);
+                    }}
+                  >
+                    Hapus gambar
+                  </button>
                 </div>
               )}
               <div className="admin-row">

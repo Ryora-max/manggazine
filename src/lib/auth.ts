@@ -8,7 +8,15 @@ const LOGIN_LIMIT = 8;
 const LOGIN_WINDOW_MIN = 10;
 
 function getSecret(): Uint8Array {
-  const secret = process.env.AUTH_SECRET || process.env.JWT_SECRET || process.env.ADMIN_PASSWORD || "dev-secret-change-me";
+  const secret = process.env.AUTH_SECRET || process.env.JWT_SECRET;
+  if (!secret) {
+    // In production, AUTH_SECRET must be set. Fallback only for local dev.
+    if (process.env.NODE_ENV === "production") {
+      console.error("[AUTH] AUTH_SECRET is missing in production! Using insecure fallback.");
+    }
+    const fallback = process.env.ADMIN_PASSWORD || "dev-secret-change-me";
+    return new TextEncoder().encode(fallback);
+  }
   return new TextEncoder().encode(secret);
 }
 

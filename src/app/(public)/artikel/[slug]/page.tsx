@@ -8,7 +8,30 @@ import { notFound } from "next/navigation";
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const a = await getPostBySlug(params.slug);
   if (!a) return { title: "Artikel tidak ditemukan" };
-  return { title: a.judul, description: a.ringkasan };
+
+  const ogImage = a.gambar
+    ? a.gambar.startsWith("http")
+      ? a.gambar
+      : `${SITUS.base.replace(/\/$/, "")}${a.gambar.startsWith("/") ? "" : "/"}${a.gambar}`
+    : undefined;
+
+  return {
+    title: a.judul,
+    description: a.ringkasan,
+    openGraph: {
+      title: a.judul,
+      description: a.ringkasan,
+      type: "article",
+      url: `${SITUS.base.replace(/\/$/, "")}/artikel/${a.slug}`,
+      images: ogImage ? [{ url: ogImage, width: 1200, height: 800, alt: a.gambarAlt || a.judul }] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: a.judul,
+      description: a.ringkasan,
+      images: ogImage ? [ogImage] : undefined,
+    },
+  };
 }
 
 export default async function Artikel({ params }: { params: { slug: string } }) {
