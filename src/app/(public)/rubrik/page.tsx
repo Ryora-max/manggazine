@@ -1,0 +1,79 @@
+import { Metadata } from "next";
+import { listPosts } from "@/lib/db/queries";
+import { KAT, SITUS, urlArtikel, urlRubrik, tglPendek } from "@/lib/site";
+import { esc } from "@/lib/format";
+import { imgUrl } from "@/lib/utils";
+
+export const metadata: Metadata = {
+  title: "Semua Berita",
+  description: "Semua liputan, catatan, dan opini yang diterbitkan Manggazine.",
+};
+
+export default async function RubrikIndex() {
+  let posts: any[] = [];
+  try {
+    posts = await listPosts();
+  } catch {}
+  const urut = [...posts].sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+
+  return (
+    <>
+      <section className="rub-head">
+        <div className="wrap">
+          <p className="kicker mono">Indeks berita</p>
+          <div className="rub-head-row">
+            <h1 className="rub-title display">Semua Berita</h1>
+            <p className="rub-desc">Semua liputan, catatan, dan opini yang diterbitkan Manggazine, diurutkan dari yang terbaru.</p>
+          </div>
+        </div>
+      </section>
+      <section className="section section-rubrik" data-daftar aria-labelledby="daftar-title">
+        <div className="wrap">
+          <h2 id="daftar-title" className="sr-only">Daftar berita Semua Berita</h2>
+          <nav className="filter-bar" aria-label="Pilih rubrik">
+            <a className="chip chip-btn chip-plain" href="/rubrik" aria-current="page">Semua</a>
+            {KAT.kota && <a className="chip chip-btn" data-kat="kota" href={urlRubrik("kota")}>{esc(KAT.kota.label)}</a>}
+            {KAT.budaya && <a className="chip chip-btn" data-kat="budaya" href={urlRubrik("budaya")}>{esc(KAT.budaya.label)}</a>}
+            {KAT.literasi && <a className="chip chip-btn" data-kat="literasi" href={urlRubrik("literasi")}>{esc(KAT.literasi.label)}</a>}
+            {KAT.ekonomi && <a className="chip chip-btn" data-kat="ekonomi" href={urlRubrik("ekonomi")}>{esc(KAT.ekonomi.label)}</a>}
+            {KAT.pesisir && <a className="chip chip-btn" data-kat="pesisir" href={urlRubrik("pesisir")}>{esc(KAT.pesisir.label)}</a>}
+            {KAT.opini && <a className="chip chip-btn" data-kat="opini" href={urlRubrik("opini")}>{esc(KAT.opini.label)}</a>}
+          </nav>
+          <div className="grid grid-3" data-list data-page="6">
+            {urut.map((a, i) => (
+              <article key={a.slug} className="card" data-kat={KAT[a.kategori].id} data-hidden={i >= 6}>
+                {a.gambar ? (
+                  <a className="card-media" href={urlArtikel(a.slug)} tabIndex={-1} aria-hidden="true">
+                    <img src={imgUrl(a.gambar)} alt="" width="1200" height="800" loading="lazy" decoding="async" />
+                  </a>
+                ) : (
+                  <a className="card-media card-cover" href={urlArtikel(a.slug)} tabIndex={-1} aria-hidden="true">
+                    <span className="cover-top mono">{esc(KAT[a.kategori].label)} / MANGG(A) ZINE</span>
+                    <span className="cover-word display">{esc(a.coverWord || KAT[a.kategori].label)}</span>
+                    <span className="cover-mark" aria-hidden="true">★</span>
+                  </a>
+                )}
+                <div className="card-body">
+                  <div className="card-meta">
+                    <a className="chip" data-kat={a.kategori} href={urlRubrik(a.kategori)}>{esc(KAT[a.kategori].label)}</a>
+                    <time className="mono" dateTime={a.tanggal}>{tglPendek(a.tanggal)}</time>
+                  </div>
+                  <h3 className="card-title display"><a href={urlArtikel(a.slug)}>{esc(a.judul)}</a></h3>
+                  <p className="card-sum">{esc(a.ringkasan)}</p>
+                  <p className="card-foot mono">
+                    {i < 6 && <span className="card-no" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>}
+                    {esc(a.penulis)} <span aria-hidden="true">·</span> {a.baca} menit baca
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="list-foot">
+            <p className="filter-count mono" data-count aria-live="polite"></p>
+            <button className="btn btn-outline js-more" type="button" hidden>Muat lebih banyak</button>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

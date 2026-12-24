@@ -1,0 +1,52 @@
+import { Metadata } from "next";
+import { listPosts } from "@/lib/db/queries";
+import { SITUS } from "@/lib/site";
+import { esc } from "@/lib/format";
+import { svgSearch, svgArrow } from "@/lib/utils";
+
+export const metadata: Metadata = {
+  title: "Cari Berita",
+  description: "Cari berita, liputan, opini, dan tag di arsip Manggazine.",
+};
+
+export default async function Cari() {
+  let posts: any[] = [];
+  try {
+    posts = await listPosts();
+  } catch {}
+
+  return (
+    <>
+      <section className="cari-head">
+        <div className="wrap wrap-narrow">
+          <p className="kicker mono">Pencarian</p>
+          <h1 className="rub-title display">Cari di Manggazine</h1>
+          <form className="cari-form" id="form-cari" role="search" action="/cari" method="get">
+            <label className="field-label" htmlFor="q-cari">Kata kunci, judul, atau tag</label>
+            <div className="field-row">
+              <input className="input" id="q-cari" type="search" name="q" placeholder="Misalnya: lapak buku, mangga, zine…" autoComplete="off" />
+              <button className="btn btn-primary" type="submit">Cari <span dangerouslySetInnerHTML={{ __html: svgSearch }} /></button>
+            </div>
+          </form>
+          <div className="cari-saran">
+            <span className="mono">Coba:</span>
+            <a className="tag-link" href="/cari?q=zine">#zine</a>
+            <a className="tag-link" href="/cari?q=mangga">#mangga</a>
+            <a className="tag-link" href="/cari?q=lapak%20buku">#lapak buku</a>
+            <a className="tag-link" href="/cari?q=pesisir">#pesisir</a>
+          </div>
+        </div>
+      </section>
+      <section className="section section-cari" aria-label="Hasil pencarian">
+        <div className="wrap">
+          <p className="filter-count mono" id="cari-info" aria-live="polite"></p>
+          <div className="grid grid-3" id="hasil-cari"></div>
+          <noscript>
+            <p className="cari-noscript">Aktifkan JavaScript untuk menggunakan pencarian, atau buka <a href="/rubrik">indeks berita</a>.</p>
+          </noscript>
+        </div>
+      </section>
+      <script src="/assets/js/search-index.js" defer></script>
+    </>
+  );
+}
