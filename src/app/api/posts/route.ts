@@ -13,7 +13,7 @@ function normalGambar(v: unknown): string | null {
   if (typeof v !== "string" || !v.trim()) return null;
   const rel = v.trim().replace(/^\/+/, "");
   if (!/^(https?:\/\/|assets\/|uploads\/)/.test(rel)) {
-    // allow R2 public URLs and relative paths
+    throw new Error("Path gambar tidak valid.");
   }
   return rel;
 }

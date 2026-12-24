@@ -6,7 +6,14 @@ import { slugify } from "@/lib/slugify";
 import { parseIsi, isiKeTeks } from "@/lib/format";
 
 function teks(v: unknown, maks = 200): string { return String(v ?? "").trim().slice(0, maks); }
-function normalGambar(v: unknown): string | null { return typeof v === "string" && v.trim() ? v.trim() : null; }
+function normalGambar(v: unknown): string | null {
+  if (typeof v !== "string" || !v.trim()) return null;
+  const rel = v.trim().replace(/^\/+/, "");
+  if (!/^(https?:\/\/|assets\/|uploads\/)/.test(rel)) {
+    throw new Error("Path gambar tidak valid.");
+  }
+  return rel;
+}
 function normalTanggal(v: unknown): string { return String(v || "").trim() || new Date().toISOString().slice(0, 10); }
 function normalTags(v: unknown): string[] { 
     const arr = Array.isArray(v) ? v : String(v || "").split(",");

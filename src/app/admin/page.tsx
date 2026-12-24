@@ -111,7 +111,6 @@ function AdminPanel({ onLogout }: { onLogout: () => void }) {
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
   const [previewHtml, setPreviewHtml] = useState("");
-  const [uploading, setUploading] = useState(false);
   const [gambar, setGambar] = useState<string | null>(null);
 
   const formRef = useRef<HTMLFormElement>(null);
@@ -194,34 +193,6 @@ function AdminPanel({ onLogout }: { onLogout: () => void }) {
     ta.focus();
     ta.selectionStart = ta.selectionEnd = start + ins.length;
     requestPreview(next);
-  };
-
-  const handleUpload = async (file: File) => {
-    setUploading(true);
-    setError("");
-    try {
-      const res = await fetch("/api/upload", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ tipe: file.type, nama: file.name }),
-      });
-      const data = await res.json();
-      if (!data.ok) throw new Error(data.error || "Gagal unggah.");
-      const put = await fetch(data.uploadUrl, { method: "PUT", headers: { "Content-Type": file.type }, body: file });
-      if (!put.ok) throw new Error("Gagal mengunggah ke storage.");
-      const conf = await fetch("/api/upload/confirm", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ fileKey: data.fileKey }),
-      });
-      const cdata = await conf.json();
-      if (!cdata.ok) throw new Error(cdata.error || "Gagal verifikasi.");
-      setGambar(cdata.url);
-    } catch (e: any) {
-      setError(e.message || "Gagal unggah gambar.");
-    } finally {
-      setUploading(false);
-    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -348,12 +319,11 @@ function AdminPanel({ onLogout }: { onLogout: () => void }) {
               <input className="input" id="f-tags" name="tags" type="text" placeholder="zine, lapak buku, indramayu" />
             </div>
             <fieldset className="admin-upload">
-              <legend className="field-label">Gambar utama</legend>
+              <legend className="field-label">Gambar utama (URL)</legend>
               <div className="admin-row">
                 <div className="field">
-                  <label className="field-label" htmlFor="f-file">Unggah gambar</label>
-                  <input className="input admin-file" id="f-file" name="file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={(e) => { const file = e.target.files?.[0]; if (file) handleUpload(file); }} />
-                  <p className="form-note mono" role="status">{uploading ? "Mengunggah…" : ""}</p>
+                  <label className="field-label" htmlFor="f-gambar-url">URL Gambar</label>
+                  <input className="input" id="f-gambar-url" name="gambar" type="url" placeholder="https://..." value={gambar || ""} onChange={(e) => setGambar(e.target.value)} />
                 </div>
               </div>
               {gambar && (
