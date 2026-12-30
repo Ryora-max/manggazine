@@ -8,8 +8,8 @@ export const SITUS = {
     "MANGG(A) ZINE / Manggazine adalah kolektif zine dan media warga dari Indramayu: kabar kota, budaya, musik, literasi, ekonomi, pesisir, dan suara pinggir yang menolak diam.",
   ig: "https://www.instagram.com/manggazine_/",
   igHandle: "@manggazine_",
-  email: "redaksi@manggazine.example", // ganti dengan email resmi redaksi
-  base: "https://manggazine.example", // ganti dengan domain saat situs dipublikasikan
+  email: "redaksi@manggazine.example", // ganti dengan email resmi redaksi (belum diberikan user)
+  base: "https://manggazine.vercel.app", // ganti dengan domain kustom saat situs dipublikasikan
 };
 
 export const KATEGORI = [

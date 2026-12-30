@@ -256,7 +256,7 @@ export default async function Home() {
             <h2 id="newsletter-title" className="sec-title display">Surat dari Kota Mangga</h2>
             <p>Satu email tiap Jumat: catatan lapangan, kabar lapak buku, dan tulisan pilihan redaksi. Gratis, tanpa spam.</p>
           </div>
-          <form className="newsletter js-newsletter" noValidate action="mailto:redaksi@manggazine.example?subject=Langganan%20Surat%20Kota%20Mangga&body=Halo%20redaksi%2C%0D%0A%0D%0ASaya%20ingin%20berlangganan%20surat%20mingguan%20dari%20Kota%20Mangga.">
+          <form className="newsletter js-newsletter" noValidate action={`mailto:${SITUS.email}?subject=Langganan%20Surat%20Kota%20Mangga&body=Halo%20redaksi%2C%0D%0A%0D%0ASaya%20ingin%20berlangganan%20surat%20mingguan%20dari%20Kota%20Mangga.`}>
             <label className="field-label" htmlFor="nl-email">Alamat email</label>
             <div className="field-row">
               <input className="input" type="email" id="nl-email" name="email" autoComplete="email" placeholder="nama@email.com" required aria-describedby="nl-err" />

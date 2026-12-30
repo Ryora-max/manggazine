@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "@/styles/globals.css";
+import { SITUS } from "@/lib/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://manggazine.id"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || SITUS.base),
   title: {
     default: "Manggazine — Suara Pinggir dari Kota Mangga, Indramayu",
     template: "%s | Manggazine",
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   other: {
-    "redaksi-email": "redaksi@manggazine.example",
+    "redaksi-email": SITUS.email,
   },
 };
 
