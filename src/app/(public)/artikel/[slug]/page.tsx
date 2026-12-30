@@ -137,11 +137,11 @@ export default async function Artikel({ params }: { params: { slug: string } }) 
             {related.map((r) => (
               <article key={r.slug} className="card" data-kat={KAT[r.kategori].id}>
                 {r.gambar ? (
-                  <a className="card-media" href={urlArtikel(r.slug)} tabIndex={-1} aria-hidden="true">
-                    <img src={imgUrl(r.gambar)} alt="" width="1200" height="800" loading="lazy" decoding="async" />
+                  <a className="card-media" href={urlArtikel(r.slug)} tabIndex={-1} aria-hidden="true" aria-label={esc(r.judul)}>
+                    <img src={imgUrl(r.gambar)} alt={esc(r.judul)} width="1200" height="800" loading="lazy" decoding="async" />
                   </a>
                 ) : (
-                  <a className="card-media card-cover" href={urlArtikel(r.slug)} tabIndex={-1} aria-hidden="true">
+                  <a className="card-media card-cover" href={urlArtikel(r.slug)} tabIndex={-1} aria-hidden="true" aria-label={esc(r.judul)}>
                     <span className="cover-top mono">{esc(KAT[r.kategori].label)} / Manggazine</span>
                     <span className="cover-word display">{esc(r.coverWord || KAT[r.kategori].label)}</span>
                     <span className="cover-mark" aria-hidden="true">★</span>

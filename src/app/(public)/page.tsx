@@ -77,9 +77,9 @@ export default async function Home() {
               {pilihan.map((a, i) => (
                 <li key={a.slug} className="side-item">
                   <span className="side-no mono" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                  <a className="side-thumb" href={urlArtikel(a.slug)} tabIndex={-1} aria-hidden="true">
+                  <a className="side-thumb" href={urlArtikel(a.slug)} tabIndex={-1} aria-hidden="true" aria-label={esc(a.judul)}>
                     {a.gambar ? (
-                      <img src={imgUrl(a.gambar)} alt="" width="1200" height="800" loading="lazy" decoding="async" />
+                      <img src={imgUrl(a.gambar)} alt={esc(a.judul)} width="1200" height="800" loading="lazy" decoding="async" />
                     ) : (
                       <span className="side-thumb-cover" data-kat={a.kategori}>
                         {esc(a.coverWord || KAT[a.kategori].label)}
@@ -128,11 +128,11 @@ export default async function Home() {
             {terbaru.map((a, i) => (
               <article key={a.slug} className="card" data-kat={KAT[a.kategori].id} data-hidden={i >= 6}>
                 {a.gambar ? (
-                  <a className="card-media" href={urlArtikel(a.slug)} tabIndex={-1} aria-hidden="true">
-                    <img src={imgUrl(a.gambar)} alt="" width="1200" height="800" loading="lazy" decoding="async" />
+                  <a className="card-media" href={urlArtikel(a.slug)} tabIndex={-1} aria-hidden="true" aria-label={esc(a.judul)}>
+                    <img src={imgUrl(a.gambar)} alt={esc(a.judul)} width="1200" height="800" loading="lazy" decoding="async" />
                   </a>
                 ) : (
-                  <a className="card-media card-cover" href={urlArtikel(a.slug)} tabIndex={-1} aria-hidden="true">
+                  <a className="card-media card-cover" href={urlArtikel(a.slug)} tabIndex={-1} aria-hidden="true" aria-label={esc(a.judul)}>
                     <span className="cover-top mono">{esc(KAT[a.kategori].label)} / Manggazine</span>
                     <span className="cover-word display">{esc(a.coverWord || KAT[a.kategori].label)}</span>
                     <span className="cover-mark" aria-hidden="true">★</span>
