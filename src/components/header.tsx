@@ -1,6 +1,7 @@
 import { KATEGORI, SITUS, HARI_INI, urlRubrik } from "@/lib/site";
 import { esc } from "@/lib/format";
 import { svgArrow, svgUpRight, svgSearch, svgMenu } from "@/lib/utils";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 interface HeaderProps {
   aktif?: string;
@@ -56,6 +57,7 @@ export function Header({ aktif = "", tickerItems = [] }: HeaderProps) {
             <a className="btn btn-sm btn-primary head-cta" href="/tentang#kirim">
               Kirim Tulisan
             </a>
+            <ThemeToggle />
             <button className="menu-btn" type="button" {...({ popovertarget: "menu-mobile" } as any)} aria-controls="menu-mobile" aria-label="Buka menu navigasi">
               <span dangerouslySetInnerHTML={{ __html: svgMenu }} />
               <span className="menu-btn-text">Menu</span>

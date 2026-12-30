@@ -34,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="id">
       <head>
 <link rel="preload" href="/fonts/archivo-normal-400-700-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+<script id="theme-script" dangerouslySetInnerHTML={{ __html: `(function(){var t=localStorage.getItem("theme");var m=window.matchMedia("(prefers-color-scheme: dark)").matches;if(t){document.documentElement.classList.toggle("dark",t==="dark")}else if(m){document.documentElement.classList.add("dark")}})()` }} />
 <link rel="preload" href="/fonts/newsreader-normal-400-700-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
 <link rel="preload" href="/fonts/space-mono-normal-400-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
 {/* eslint-disable-next-line @next/next/no-css-tags */}
