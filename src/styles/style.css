@@ -368,7 +368,7 @@ ul, ol { list-style: none; }
 .admin-item { display: flex; flex-direction: column; gap: .55rem; padding: .8rem 0; border-top: 2px dashed rgba(16,16,18,.22); }
 .admin-item:first-child { border-top: 0; padding-top: .1rem; }
 .admin-item-info { display: flex; flex-direction: column; gap: .28rem; }
-.admin-tag { align-self: flex-start; padding: .18rem .4rem; background: var(--ink); color: #FAF7F0; font-size: .56rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.admin-tag { align-self: flex-start; padding: .18rem .4rem; background: var(--ink); color: var(--paper); font-size: .56rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .admin-item-title { font-weight: 700; font-size: .92rem; line-height: 1.3; text-decoration: none; }
 .admin-item-title:hover { color: var(--red); text-decoration: underline; }
 .admin-item-meta { font-size: .6rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
