@@ -305,6 +305,7 @@ a.chip:hover { transform: translate(-1px, -1px); box-shadow: 2px 2px 0 var(--ink
 .brand {
   display: inline-flex;
   align-items: center;
+  min-height: 24px;
   gap: .6rem;
   flex: none;
   color: inherit;
@@ -1291,7 +1292,7 @@ select.input {
   font-size: .66rem;
   color: var(--muted);
 }
-.crumb a { color: var(--ink); font-weight: 700; text-decoration: none; }
+.crumb a { display: inline-flex; align-items: center; min-height: 24px; color: var(--ink); font-weight: 700; text-decoration: none; }
 .crumb a:hover { color: var(--red); text-decoration: underline; }
 .art-meta { margin-bottom: 1rem; }
 .art-title {

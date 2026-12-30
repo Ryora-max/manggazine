@@ -66,8 +66,9 @@ export function Header({ aktif = "", tickerItems = [] }: HeaderProps) {
             </button>
           </div>
         </div>
-        <div className="ticker" aria-label="Kabar terkini">
-          <span className="ticker-label">Kabar Kilat</span>
+        {tickerItems.length > 0 && (
+          <div className="ticker" aria-label="Kabar terkini">
+            <span className="ticker-label">Kabar Kilat</span>
           <div className="ticker-track">
             <div className="ticker-move">
               <div className="ticker-group">
@@ -87,6 +88,7 @@ export function Header({ aktif = "", tickerItems = [] }: HeaderProps) {
             </div>
           </div>
         </div>
+        )}
         <div id="menu-mobile" className="mobile-menu" {...({ popover: "" } as any)} aria-label="Menu navigasi">
           <nav aria-label="Navigasi seluler">
             <p className="menu-kicker mono">Jelajahi</p>
