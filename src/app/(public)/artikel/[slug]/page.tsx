@@ -142,7 +142,7 @@ export default async function Artikel({ params }: { params: { slug: string } }) 
                   </a>
                 ) : (
                   <a className="card-media card-cover" href={urlArtikel(r.slug)} tabIndex={-1} aria-hidden="true">
-                    <span className="cover-top mono">{esc(KAT[r.kategori].label)} / MANGG(A) ZINE</span>
+                    <span className="cover-top mono">{esc(KAT[r.kategori].label)} / Manggazine</span>
                     <span className="cover-word display">{esc(r.coverWord || KAT[r.kategori].label)}</span>
                     <span className="cover-mark" aria-hidden="true">★</span>
                   </a>

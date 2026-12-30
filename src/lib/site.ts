@@ -5,7 +5,7 @@ export const SITUS = {
   nama: "Manggazine",
   tagline: "Suara warga dari pinggir Kota Mangga",
   deskripsi:
-    "Manggazine (MANGG(A) ZINE) adalah kolektif zine dan media warga dari Indramayu: kabar kota, budaya, musik, literasi, ekonomi, pesisir, dan suara pinggir yang menolak diam.",
+    "Manggazine adalah kolektif zine dan media warga dari Indramayu: kabar kota, budaya, musik, literasi, ekonomi, pesisir, dan suara pinggir yang menolak diam.",
   ig: "https://www.instagram.com/manggazine_/",
   igHandle: "@manggazine_",
   email: "redaksi@manggazine.example", // ganti dengan email resmi redaksi (belum diberikan user)

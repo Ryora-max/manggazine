@@ -49,7 +49,7 @@ export default async function RubrikIndex() {
                   </a>
                 ) : (
                   <a className="card-media card-cover" href={urlArtikel(a.slug)} tabIndex={-1} aria-hidden="true">
-                    <span className="cover-top mono">{esc(KAT[a.kategori].label)} / MANGG(A) ZINE</span>
+                    <span className="cover-top mono">{esc(KAT[a.kategori].label)} / Manggazine</span>
                     <span className="cover-word display">{esc(a.coverWord || KAT[a.kategori].label)}</span>
                     <span className="cover-mark" aria-hidden="true">★</span>
                   </a>

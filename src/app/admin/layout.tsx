@@ -2,7 +2,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Panel Redaksi",
-  description: "Panel redaksi MANGG(A) ZINE: terbitkan dan sunting berita.",
+  description: "Panel redaksi Manggazine: terbitkan dan sunting berita.",
   robots: { index: false, follow: false },
 };
 

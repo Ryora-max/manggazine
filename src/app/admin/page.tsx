@@ -82,7 +82,7 @@ function LoginForm({ onLogin }: { onLogin: () => void }) {
     <>
       <section className="cari-head">
         <div className="wrap wrap-narrow">
-          <p className="kicker mono">Panel Redaksi — MANGG(A) ZINE</p>
+          <p className="kicker mono">Panel Redaksi — Manggazine</p>
           <h1 className="rub-title display">Ruang kerja redaksi</h1>
           <p className="rub-desc admin-lead">Terbitkan berita, unggah gambar, dan sunting arsip.</p>
         </div>

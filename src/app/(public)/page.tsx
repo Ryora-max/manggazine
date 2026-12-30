@@ -133,7 +133,7 @@ export default async function Home() {
                   </a>
                 ) : (
                   <a className="card-media card-cover" href={urlArtikel(a.slug)} tabIndex={-1} aria-hidden="true">
-                    <span className="cover-top mono">{esc(KAT[a.kategori].label)} / MANGG(A) ZINE</span>
+                    <span className="cover-top mono">{esc(KAT[a.kategori].label)} / Manggazine</span>
                     <span className="cover-word display">{esc(a.coverWord || KAT[a.kategori].label)}</span>
                     <span className="cover-mark" aria-hidden="true">★</span>
                   </a>
@@ -190,7 +190,7 @@ export default async function Home() {
           </div>
           <div className="band-art">
             <div className="zine-cover" aria-hidden="true">
-              <div className="zine-cover-top mono">MANGG(A) ZINE — Zine Series</div>
+              <div className="zine-cover-top mono">Manggazine — Zine Series</div>
               <div className="zine-cover-title display">ZINE<br/>&amp; LAPAK<br/>BUKU</div>
               <div className="zine-cover-art"><img src="/assets/img/ilustrasi-zine.svg" alt="" width="1200" height="800" loading="lazy" decoding="async" /></div>
               <div className="zine-cover-foot mono">Suara pinggir dari Kota Mangga · Indramayu</div>
@@ -215,7 +215,7 @@ export default async function Home() {
               <figure className="manifesto" data-kat="budaya">
                 <span className="manifesto-mark display" aria-hidden="true">&quot;</span>
                 <blockquote>Suara pinggir bukan kebisingan. Ia catatan yang menolak dilupakan.</blockquote>
-                <figcaption className="mono">Manifesto MANGG(A) ZINE</figcaption>
+                <figcaption className="mono">Manifesto Manggazine</figcaption>
                 <p className="manifesto-en mono">Fringe voices sustaining resistance</p>
               </figure>
               <ol className="opini-list">

@@ -85,7 +85,7 @@ export default function Tentang() {
       <section className="about-hero">
         <div className="wrap about-grid">
           <div data-enter style={{ "--i": 0 } as any}>
-            <p className="kicker mono">Tentang MANGG(A) ZINE</p>
+            <p className="kicker mono">Tentang Manggazine</p>
             <h1 className="about-title display">Suara pinggir dari <mark>Kota Mangga.</mark></h1>
             <p className="about-lead">Mangga Zine adalah media kolektif dan progresif Indramayu yang didirikan dengan tujuan memberi alternatif berpikir dan ruang untuk diskusi dengan fokus pada isu-isu terkait hak dan kepentingan warga. Kami menyajikan informasi yang menggerakkan kesadaran publik atas hak politik, sosial budaya, dan ekonominya.</p>
             <p className="about-lead">Kami menghadirkan gagasan dan pengalaman praktik dari para warga, mahasiswa, intelektual-aktivis, perempuan, dan musisi yang selama ini berkecimpung dalam pembangunan gerakan sosial dan politik di Indonesia, khususnya di Indramayu. Kami juga menghadirkan kanal-kanal khusus yang membahas topik tertentu yang menyuguhkan wawasan. Anda bisa mendapatkannya di rubrik seperti Kota, Budaya, Musik, Literasi, Ekonomi, Pesisir, dan Opini. Kami juga menerbitkan edisi cetak Zine Mangga atau Mangga Zine.</p>
@@ -99,7 +99,7 @@ export default function Tentang() {
           </div>
           <div className="about-art" data-enter style={{ "--i": 1 } as any} aria-hidden="true">
             <div className="about-card">
-              <span className="about-brand" aria-hidden="true">MANGG(A) ZINE</span>
+              <span className="about-brand" aria-hidden="true">Manggazine</span>
               <p className="mono">Kolektif · Kota Mangga · Indramayu</p>
               <ul className="about-card-tags mono">
                 <li>Ruang kabar</li>

@@ -55,7 +55,7 @@ export function sealSVG(): string {
 
 // Brand lockup
 export function brandLockup(label = "Manggazine — beranda"): string {
-  return `<span class="brand-word" aria-hidden="true">MANGG<span class="brand-bracket">(A)</span></span><span class="brand-sub mono" aria-hidden="true">Zine<small>Indramayu</small></span>`;
+  return `<span class="brand-word" aria-hidden="true">Manggazine</span><span class="brand-sub mono" aria-hidden="true">Indramayu</span>`;
 }
 
 // Chip component HTML
