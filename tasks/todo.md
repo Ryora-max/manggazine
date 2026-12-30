@@ -241,7 +241,7 @@ Source spec: `SPEC-vercel-rewrite.md`
   - **Files**: Various fixes
   - **Scope**: Medium
 
-- [ ] **Task 28**: Deploy to Vercel (connect GitHub, set env vars)
+- [x] **Task 28**: Deploy to Vercel (connect GitHub, set env vars)
   - **Acceptance**: Vercel builds and deploys; preview URL works; custom domain added
   - **Verify**: `https://manggazine.id` (or Vercel subdomain) loads correctly
   - **Deps**: Task 27
