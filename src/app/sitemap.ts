@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/rubrik`, lastModified: new Date() },
     { url: `${base}/cari`, lastModified: new Date() },
     { url: `${base}/tentang`, lastModified: new Date() },
+    { url: `${base}/donasi`, lastModified: new Date() },
   ];
 
   KATEGORI.forEach((k) => {

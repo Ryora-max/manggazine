@@ -24,6 +24,7 @@ interface PostItem {
 const KATEGORI_LIST = [
   { id: "kota", label: "Kota" },
   { id: "budaya", label: "Budaya" },
+  { id: "musik", label: "Musik" },
   { id: "literasi", label: "Literasi" },
   { id: "ekonomi", label: "Ekonomi" },
   { id: "pesisir", label: "Pesisir" },

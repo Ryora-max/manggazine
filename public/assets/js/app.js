@@ -204,7 +204,7 @@
           kotakKosong(
             "Belum ada yang cocok",
             `Tidak ada tulisan yang cocok dengan “${q}”. Coba kata kunci lain atau telusuri rubrik.`,
-            { label: "Lihat semua berita", href: "/rubrik/index.html" }
+            { label: "Lihat semua berita", href: "/rubrik" }
           )
         );
         return;

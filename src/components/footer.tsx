@@ -34,6 +34,7 @@ export function Footer() {
             <li><a href="/tentang">Tentang {esc(SITUS.nama)}</a></li>
             <li><a href="/rubrik">Semua Berita</a></li>
             <li><a href="/tentang#kirim">Kirim Tulisan</a></li>
+            <li><a href="/donasi">Donasi</a></li>
             <li><a href="/cari">Cari Berita</a></li>
             <li><a href="/admin/">Panel Redaksi</a></li>
             <li>

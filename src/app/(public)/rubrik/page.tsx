@@ -34,6 +34,7 @@ export default async function RubrikIndex() {
             <a className="chip chip-btn chip-plain" href="/rubrik" aria-current="page">Semua</a>
             {KAT.kota && <a className="chip chip-btn" data-kat="kota" href={urlRubrik("kota")}>{esc(KAT.kota.label)}</a>}
             {KAT.budaya && <a className="chip chip-btn" data-kat="budaya" href={urlRubrik("budaya")}>{esc(KAT.budaya.label)}</a>}
+            {KAT.musik && <a className="chip chip-btn" data-kat="musik" href={urlRubrik("musik")}>{esc(KAT.musik.label)}</a>}
             {KAT.literasi && <a className="chip chip-btn" data-kat="literasi" href={urlRubrik("literasi")}>{esc(KAT.literasi.label)}</a>}
             {KAT.ekonomi && <a className="chip chip-btn" data-kat="ekonomi" href={urlRubrik("ekonomi")}>{esc(KAT.ekonomi.label)}</a>}
             {KAT.pesisir && <a className="chip chip-btn" data-kat="pesisir" href={urlRubrik("pesisir")}>{esc(KAT.pesisir.label)}</a>}

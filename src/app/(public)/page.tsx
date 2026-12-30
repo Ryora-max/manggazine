@@ -19,7 +19,13 @@ export default async function Home() {
   }
 
   if (!posts.length) {
-    return <><p className="mono">Belum ada artikel. Gunakan panel redaksi untuk membuat tulisan pertama.</p></>;
+    return (
+      <section className="section">
+        <div className="wrap wrap-narrow">
+          <p className="mono">Belum ada artikel. Gunakan panel redaksi untuk membuat tulisan pertama.</p>
+        </div>
+      </section>
+    );
   }
 
   const urut = [...posts].sort((a, b) => b.tanggal.localeCompare(a.tanggal));
@@ -131,6 +137,7 @@ export default async function Home() {
             <button className="chip chip-btn chip-plain" type="button" data-filter="all" aria-pressed="true">Semua</button>
             {KAT.kota && <button className="chip chip-btn" type="button" data-kat="kota" data-filter="kota" aria-pressed="false">Kota</button>}
             {KAT.budaya && <button className="chip chip-btn" type="button" data-kat="budaya" data-filter="budaya" aria-pressed="false">Budaya</button>}
+            {KAT.musik && <button className="chip chip-btn" type="button" data-kat="musik" data-filter="musik" aria-pressed="false">Musik</button>}
             {KAT.literasi && <button className="chip chip-btn" type="button" data-kat="literasi" data-filter="literasi" aria-pressed="false">Literasi</button>}
             {KAT.ekonomi && <button className="chip chip-btn" type="button" data-kat="ekonomi" data-filter="ekonomi" aria-pressed="false">Ekonomi</button>}
             {KAT.pesisir && <button className="chip chip-btn" type="button" data-kat="pesisir" data-filter="pesisir" aria-pressed="false">Pesisir</button>}

@@ -5,7 +5,7 @@ export const SITUS = {
   nama: "Manggazine",
   tagline: "Fringe voices sustaining resistance",
   deskripsi:
-    "MANGG(A) ZINE / Manggazine adalah kolektif zine dan media warga dari Indramayu: kabar kota, budaya, literasi, pesisir, dan suara pinggir yang menolak diam.",
+    "MANGG(A) ZINE / Manggazine adalah kolektif zine dan media warga dari Indramayu: kabar kota, budaya, musik, literasi, ekonomi, pesisir, dan suara pinggir yang menolak diam.",
   ig: "https://www.instagram.com/manggazine_/",
   igHandle: "@manggazine_",
   email: "redaksi@manggazine.example", // ganti dengan email resmi redaksi
@@ -22,6 +22,11 @@ export const KATEGORI = [
     id: "budaya",
     label: "Budaya",
     desc: "Topeng, tradisi, musik, dan ekspresi warga Kota Mangga yang terus dirawat.",
+  },
+  {
+    id: "musik",
+    label: "Musik",
+    desc: "Skena musik Indramayu: musisi, band, komunitas, album, lagu, konser, dan ulasan gigs.",
   },
   {
     id: "literasi",

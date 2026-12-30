@@ -24,6 +24,11 @@ export const KATEGORI = [
     desc: "Topeng, tradisi, musik, dan ekspresi warga Kota Mangga yang terus dirawat.",
   },
   {
+    id: "musik",
+    label: "Musik",
+    desc: "Skena musik Indramayu: musisi, band, komunitas, album, lagu, konser, dan ulasan gigs.",
+  },
+  {
     id: "literasi",
     label: "Literasi",
     desc: "Zine, lapak buku, perpustakaan kampung, dan gerakan membaca di pinggiran.",

@@ -27,7 +27,9 @@ export default async function RubrikKat({ params }: { params: { kat: string } })
     { id: "literasi", label: "Literasi", href: "/rubrik/literasi" },
     { id: "budaya", label: "Budaya", href: "/rubrik/budaya" },
     { id: "opini", label: "Opini", href: "/rubrik/opini" },
+    { id: "musik", label: "Musik", href: "/rubrik/musik" },
     { id: "tentang", label: "Tentang", href: "/tentang" },
+    { id: "donasi", label: "Donasi", href: "/donasi" },
   ];
 
   return (
