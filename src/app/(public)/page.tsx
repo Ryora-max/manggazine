@@ -54,39 +54,20 @@ export default async function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <section className="hero" aria-label="Berita utama">
         <div className="wrap hero-grid">
-          <article className="hero-main" data-enter style={{ "--i": 0 } as any}>
-            <div className="hero-media">
-              <a className={utama.gambar ? "hero-frame" : "hero-frame hero-frame-cover"} href={urlArtikel(utama.slug)} tabIndex={-1} aria-hidden="true">
-                {utama.gambar ? (
-                  <img src={imgUrl(utama.gambar)} alt="" width="1200" height="800" fetchPriority="high" decoding="async" />
-                ) : (
-                  <span className="hero-cover" data-kat={utama.kategori}>
-                    <span className="hero-cover-top mono">{esc(KAT[utama.kategori].label)} / MANGG(A) ZINE</span>
-                    <span className="hero-cover-word display">{esc(utama.coverWord || KAT[utama.kategori].label)}</span>
-                  </span>
-                )}
+          <div className="hero-main" data-enter style={{ "--i": 0 } as any}>
+            <p className="kicker mono">Media warga · Indramayu · {esc(KAT[utama.kategori].label)}</p>
+            <h1 className="hero-title display">
+              <a href={urlArtikel(utama.slug)}>{esc(utama.judul)}</a>
+            </h1>
+            <p className="hero-deck">{esc(utama.ringkasan)}</p>
+            <div className="hero-foot">
+              <a className="btn btn-primary" href={urlArtikel(utama.slug)}>
+                Baca liputan <span dangerouslySetInnerHTML={{ __html: svgArrow }} />
               </a>
-              <span dangerouslySetInnerHTML={{ __html: burstSVG(["USIK &", "PERJUANGAN"], { rotate: -9 }) }} />
-              <span dangerouslySetInnerHTML={{ __html: sealSVG() }} />
+              <a className="btn" href="/tentang#kirim">Kirim tulisan</a>
+              <a className="btn" href="/donasi">Dukung Mangga Zine</a>
             </div>
-            <div>
-              <div className="card-meta">
-                <a className="chip" data-kat={utama.kategori} href={urlRubrik(utama.kategori)}>{esc(KAT[utama.kategori].label)}</a>
-                <span className="mono meta-sep">Liputan Utama</span>
-                <time className="mono" dateTime={utama.tanggal}>{tglPendek(utama.tanggal)}</time>
-              </div>
-              <h1 className="hero-title display">
-                <a href={urlArtikel(utama.slug)}>{esc(utama.judul)}</a>
-              </h1>
-              <p className="hero-deck">{esc(utama.ringkasan)}</p>
-              <div className="hero-foot">
-                <p className="byline mono">{esc(utama.penulis)} <span aria-hidden="true">·</span> {utama.baca} menit baca</p>
-                <a className="btn btn-primary" href={urlArtikel(utama.slug)}>
-                  Baca liputan <span dangerouslySetInnerHTML={{ __html: svgArrow }} />
-                </a>
-              </div>
-            </div>
-          </article>
+          </div>
           <aside className="hero-side" aria-labelledby="pilihan-title" data-enter style={{ "--i": 1 } as any}>
             <div className="side-head">
               <h2 id="pilihan-title" className="side-title display">Pilihan Redaksi</h2>
@@ -158,16 +139,8 @@ export default async function Home() {
                   </a>
                 )}
                 <div className="card-body">
-                  <div className="card-meta">
-                    <a className="chip" data-kat={a.kategori} href={urlRubrik(a.kategori)}>{esc(KAT[a.kategori].label)}</a>
-                    <time className="mono" dateTime={a.tanggal}>{tglPendek(a.tanggal)}</time>
-                  </div>
                   <h3 className="card-title display"><a href={urlArtikel(a.slug)}>{esc(a.judul)}</a></h3>
-                  <p className="card-sum">{esc(a.ringkasan)}</p>
-                  <p className="card-foot mono">
-                    {i < 6 && <span className="card-no" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>}
-                    {esc(a.penulis)} <span aria-hidden="true">·</span> {a.baca} menit baca
-                  </p>
+                  <p className="card-meta">{tglPendek(a.tanggal)} · {esc(a.penulis)}</p>
                 </div>
               </article>
             ))}
@@ -175,6 +148,20 @@ export default async function Home() {
           <div className="list-foot">
             <p className="filter-count mono" data-count aria-live="polite"></p>
             <button className="btn btn-outline js-more" type="button" hidden>Muat lebih banyak</button>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="rubrik-home-title">
+        <div className="wrap">
+          <div className="sec-head">
+            <h2 id="rubrik-home-title" className="sec-title">Rubrik</h2>
+            <a className="link-arrow" href="/rubrik">Semua rubrik →</a>
+          </div>
+          <div className="filter-bar">
+            {Object.values(KAT).map((k) => (
+              <a key={k.id} className="chip" href={urlRubrik(k.id)}>{esc(k.label)}</a>
+            ))}
           </div>
         </div>
       </section>
