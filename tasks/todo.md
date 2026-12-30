@@ -248,7 +248,7 @@ Source spec: `SPEC-vercel-rewrite.md`
   - **Files**: None (Vercel dashboard)
   - **Scope**: Small
 
-- [ ] **Task 29**: Final visual parity check vs original build output
+- [x] **Task 29**: Final visual parity check vs original build output
   - **Acceptance**: Every page (/, /rubrik/*, /artikel/*, /cari, /tentang, /404) matches pixel-for-pixel
   - **Verify**: Side-by-side comparison; Playwright visual diff if possible
   - **Deps**: Task 28
