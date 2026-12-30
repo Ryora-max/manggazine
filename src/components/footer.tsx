@@ -8,7 +8,8 @@ export function Footer() {
       <div className="wrap foot-grid">
         <div className="foot-brand">
           <a className="brand brand-foot" href="/" aria-label={`${esc(SITUS.nama)} — beranda`}>
-            <span className="brand-word" aria-hidden="true">MANGG<span className="brand-bracket">(A)</span></span>
+            <img src="/logo.png" alt="Manggazine" width="28" height="28" className="brand-logo" />
+            <span className="brand-word" aria-hidden="true">Manggazine</span>
           </a>
           <p>
             Kolektif zine dan media warga dari Kota Mangga, Indramayu. Kami menuliskan apa yang dilupakan pusat, merawat ingatan, dan mengedarkan bacaan dari tangan ke tangan.
@@ -29,7 +30,7 @@ export function Footer() {
         </nav>
       </div>
       <div className="wrap foot-bottom">
-        <p className="mono">© {TAHUN} {esc(SITUS.nama)} / MANGG(A) ZINE. Dikelola mandiri oleh kolektif di Indramayu.</p>
+        <p className="mono">© {TAHUN} {esc(SITUS.nama)} / Manggazine. Dikelola mandiri oleh kolektif di Indramayu.</p>
       </div>
     </footer>
   );

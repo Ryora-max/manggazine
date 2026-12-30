@@ -33,8 +33,8 @@ export function Header({ aktif = "", tickerItems = [] }: HeaderProps) {
       <header className="site-head" id="site-head">
         <div className="wrap head-row">
           <a className="brand" href="/" aria-label={`${esc(SITUS.nama)} — kembali ke beranda`}>
-            <span className="brand-word" aria-hidden="true">MANGG<span className="brand-bracket">(A)</span></span>
-            <span className="brand-sub mono" aria-hidden="true">Zine<small>Indramayu</small></span>
+            <img src="/logo.png" alt="Manggazine" width="32" height="32" className="brand-logo" />
+            <span className="brand-word" aria-hidden="true">Manggazine</span>
           </a>
           <nav className="nav" aria-label="Navigasi utama">
             {nav.map((n) => (
