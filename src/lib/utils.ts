@@ -14,7 +14,7 @@ export const svgMenu = `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" 
 // Burst SVG generator
 export function burstSVG(
   lines: string[],
-  { rotate = -8, fill = "#F2C230", ink = "#101012", cls = "burst" } = {}
+  { rotate = -8, fill = "#EAB308", ink = "#1A1A1A", cls = "burst" } = {}
 ): string {
   const R = 70;
   const r = 55;
@@ -43,12 +43,12 @@ const sealStar = Array.from({ length: 16 }, (_, i) => {
 export function sealSVG(): string {
   return `<div class="seal" aria-hidden="true">
   <svg viewBox="0 0 132 132" focusable="false">
-    <circle cx="66" cy="66" r="63" fill="#F2C230" stroke="#101012" stroke-width="4"/>
-    <circle cx="66" cy="66" r="51" fill="#101012"/>
+    <circle cx="66" cy="66" r="63" fill="#EAB308" stroke="#1A1A1A" stroke-width="4"/>
+    <circle cx="66" cy="66" r="51" fill="#1A1A1A"/>
     <path id="seal-arc" d="M66,66 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0" fill="none"/>
-    <text font-family="'Space Mono',monospace" font-size="8.5" font-weight="700" fill="#F2C230"><textPath href="#seal-arc" startOffset="0">FRINGE VOICES • SUSTAINING RESISTANCE • </textPath></text>
-    <circle cx="66" cy="66" r="25" fill="#C8231C" stroke="#F2C230" stroke-width="2"/>
-    <polygon points="${sealStar}" fill="#F2C230"/>
+    <text font-family="'Space Mono',monospace" font-size="8.5" font-weight="700" fill="#EAB308"><textPath href="#seal-arc" startOffset="0">FRINGE VOICES • SUSTAINING RESISTANCE • </textPath></text>
+    <circle cx="66" cy="66" r="25" fill="#B91C1C" stroke="#EAB308" stroke-width="2"/>
+    <polygon points="${sealStar}" fill="#EAB308"/>
   </svg>
 </div>`;
 }
