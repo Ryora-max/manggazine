@@ -24,7 +24,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 body {
   background: var(--paper);
   color: var(--ink);
-  font: 16px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif;
+  font: 16px/1.6 "Archivo", "Segoe UI", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -41,7 +41,8 @@ ul, ol { list-style: none; }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--space-5); }
 .wrap-narrow { max-width: var(--max-narrow); }
 .wrap-wide { max-width: var(--max-wide); }
-.mono { font-family: ui-monospace, Menlo, "Consolas", monospace; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+.mono { font-family: "Space Mono", ui-monospace, Menlo, monospace; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+.display { font-family: "Newsreader", Georgia, serif; font-weight: 700; }
 .skip { position: absolute; left: -9999px; top: 0; background: var(--ink); color: #fff; padding: 8px 14px; z-index: 99; }
 .skip:focus { left: 8px; top: 8px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }

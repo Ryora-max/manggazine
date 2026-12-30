@@ -10,7 +10,6 @@ interface HeaderProps {
 export function Header({ aktif = "", tickerItems = [] }: HeaderProps) {
   const nav = [
     { id: "beranda", label: "Beranda", href: "/" },
-    { id: "rubrik", label: "Rubrik", href: "/rubrik" },
     { id: "tentang", label: "Tentang", href: "/tentang" },
     { id: "cari", label: "Cari", href: "/cari" },
     { id: "donasi", label: "Donasi", href: "/donasi" },
