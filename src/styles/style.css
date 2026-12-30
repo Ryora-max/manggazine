@@ -19,6 +19,17 @@
   --max-wide: 1200px;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+  --paper: #1A1A1A;
+  --ink: #F5F1E8;
+  --red: #E57373;
+  --yellow: #FFD54F;
+  --muted: #A0A0A0;
+  --line: #333333;
+  }
+}
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 body {
