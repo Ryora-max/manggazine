@@ -10,8 +10,8 @@ interface HeaderProps {
 export function Header({ aktif = "", tickerItems = [] }: HeaderProps) {
   const nav = [
     { id: "beranda", label: "Beranda", href: "/" },
+    { id: "rubrik", label: "Rubrik", href: "/rubrik" },
     { id: "tentang", label: "Tentang", href: "/tentang" },
-    { id: "cari", label: "Cari", href: "/cari" },
     { id: "donasi", label: "Donasi", href: "/donasi" },
   ];
 
@@ -94,9 +94,6 @@ export function Header({ aktif = "", tickerItems = [] }: HeaderProps) {
                   <a href={n.href}>{n.label}</a>
                 </li>
               ))}
-              <li>
-                <a href="/rubrik">Indeks Berita</a>
-              </li>
               <li>
                 <a href="/admin/" aria-current={aktif === "panel" ? "page" : undefined}>
                   Panel Redaksi
