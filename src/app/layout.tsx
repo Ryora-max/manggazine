@@ -9,8 +9,8 @@ export const metadata: Metadata = {
     default: "Manggazine — Suara Pinggir dari Kota Mangga, Indramayu",
     template: "%s | Manggazine",
   },
-  description: "MANGG(A) ZINE / Manggazine adalah kolektif zine dan media warga dari Indramayu: kabar kota, budaya, literasi, pesisir, dan suara pinggir yang menolak diam.",
-  icons: { icon: "/favicon.svg" },
+  description: "Manggazine / Manggazine adalah kolektif zine dan media warga dari Indramayu: kabar kota, budaya, literasi, pesisir, dan suara pinggir yang menolak diam.",
+  icons: { icon: "/logo.png" },
   openGraph: {
     type: "website",
     locale: "id_ID",
