@@ -21,7 +21,7 @@ const KIRIM = {
   naskah: [
     "Panjang naskah: Berita 300–800 kata; Kota, Budaya, Musik, Literasi, Ekonomi, Pesisir, dan Opini 700–1.500 kata.",
     "Naskah ditulis dalam Bahasa Indonesia yang baik dan benar. Gaya bahasa populer diperbolehkan selama jelas, runtut, dan dapat dipertanggungjawabkan.",
-    "Setiap naskah wajib disertai: judul tulisan; nama lengkap penulis; domisili dan/atau afiliasi komunitas/organisasi; biodata singkat maksimal 3 kalimat; foto penulis; foto pendukung (maksimal 3 foto) beserta keterangan dan sumbernya; serta akun media sosial penulis bila ada.",
+    "Setiap naskah wajib disertai: judul tulisan; nama lengkap penulis; domisili dan/atau afiliasi komunitas/organisasi; biodata singkat maksimal 3 kalimat; foto penulis; foto pendukung (maksimal 3 foto) beserta keterangan foto dan sumbernya; serta akun media sosial penulis bila ada.",
     "Naskah dikirim dalam format .doc / .docx / Google Docs. Naskah dalam format PDF tidak akan diproses.",
     "Judul berkas: RUBRIK_Nama Penulis_Judul Tulisan. Contoh: OPINI_Ahmad Rifai_Kota Tanpa Ruang Publik.",
   ],
@@ -234,7 +234,7 @@ export default function Tentang() {
           <Daftar items={KIRIM.seleksi} />
 
           <h3 className="panduan-h display">6. Penerbitan Ulang</h3>
-          <p className="panduan-lead">Sebuah tulisan dapat dipublikasikan ulang di Mangga Zine bila:</p>
+          <p className="panduan-lead">Sebuah tulisan/artikel dapat dipublikasikan ulang di Mangga Zine. Keputusan redaksi untuk penerbitan ulang didasarkan pada:</p>
           <Daftar items={KIRIM.ulang} />
 
           <h3 className="panduan-h display">7. Pengiriman</h3>
