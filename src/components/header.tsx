@@ -10,12 +10,9 @@ interface HeaderProps {
 export function Header({ aktif = "", tickerItems = [] }: HeaderProps) {
   const nav = [
     { id: "beranda", label: "Beranda", href: "/" },
-    { id: "berita", label: "Berita", href: "/rubrik" },
-    { id: "literasi", label: "Literasi", href: "/rubrik/literasi" },
-    { id: "budaya", label: "Budaya", href: "/rubrik/budaya" },
-    { id: "opini", label: "Opini", href: "/rubrik/opini" },
-    { id: "musik", label: "Musik", href: "/rubrik/musik" },
+    { id: "rubrik", label: "Rubrik", href: "/rubrik" },
     { id: "tentang", label: "Tentang", href: "/tentang" },
+    { id: "cari", label: "Cari", href: "/cari" },
     { id: "donasi", label: "Donasi", href: "/donasi" },
   ];
 
