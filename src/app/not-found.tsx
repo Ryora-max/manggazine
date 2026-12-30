@@ -11,7 +11,7 @@ export default function NotFound() {
       <div className="wrap wrap-narrow">
         <p className="kicker mono">404 — Salah alamat</p>
         <h1 className="rub-title display">Halaman ini tidak ada di lapak kami.</h1>
-        <p className="rub-desc">Mungkin tautannya sudah berubah atau salah ketik. Coba kembali ke beranda, atau telusuri berita terbaru.</p>
+        <p className="rub-desc">Tautan mungkin sudah berubah atau salah ketik. Kembali ke beranda, atau telusuri berita terbaru.</p>
         <div className="band-actions">
           <a className="btn btn-primary" href="/">Ke beranda</a>
           <a className="btn btn-outline" href="/rubrik">Semua berita</a>

@@ -11,7 +11,7 @@ export function Footer() {
             <span className="brand-word" aria-hidden="true">MANGG<span className="brand-bracket">(A)</span></span>
           </a>
           <p>
-            Kolektif zine dan media warga dari Kota Mangga, Indramayu. Kami menuliskan yang pusat lupa, merawat ingatan, dan mengedarkan bacaan dari tangan ke tangan.
+            Kolektif zine dan media warga dari Kota Mangga, Indramayu. Kami menuliskan apa yang dilupakan pusat, merawat ingatan, dan mengedarkan bacaan dari tangan ke tangan.
           </p>
           <a className="btn btn-accent" href={SITUS.ig} target="_blank" rel="noopener">
             Ikuti {esc(SITUS.igHandle)} <span dangerouslySetInnerHTML={{ __html: svgUpRight }} />

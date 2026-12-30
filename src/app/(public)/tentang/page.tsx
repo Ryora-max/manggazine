@@ -118,9 +118,9 @@ export default function Tentang() {
           <header className="sec-head">
             <div className="sec-head-main">
               <p className="kicker mono">01 — Yang kami rawat</p>
-              <h2 id="rawat-title" className="sec-title display">Empat hal yang kami jaga tetap hidup.</h2>
+              <h2 id="rawat-title" className="sec-title display">Empat hal yang kami jaga agar tetap hidup.</h2>
             </div>
-            <p className="sec-desc">Semuanya dikerjakan bersama, dari dapur rumah sampai halaman sekolah.</p>
+            <p className="sec-desc">Semuanya dikerjakan bersama, dari dapur rumah hingga halaman sekolah.</p>
           </header>
           <div className="nilai-grid">
             {NILAI.map((n) => (

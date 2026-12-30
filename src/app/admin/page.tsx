@@ -90,13 +90,13 @@ function LoginForm({ onLogin }: { onLogin: () => void }) {
       <section className="section admin-sec" id="admin-login" aria-labelledby="admin-login-title">
         <div className="wrap wrap-narrow">
           <form className="form-card admin-login-card" id="form-login" onSubmit={handleSubmit} noValidate>
-            <h2 id="admin-login-title" className="sec-title display admin-login-title">Masuk redaksi</h2>
+            <h2 id="admin-login-title" className="sec-title display admin-login-title">Masuk ke panel redaksi</h2>
             <div className="field">
               <label className="field-label" htmlFor="admin-sandi">Kata sandi redaksi</label>
               <input className="input" id="admin-sandi" name="sandi" type="password" autoComplete="current-password" required minLength={4} value={sandi} onChange={(e) => setSandi(e.target.value)} disabled={submitting} />
               <p className="field-error" id="admin-login-err" role="alert">{error}</p>
             </div>
-            <button className="btn btn-primary" type="submit" disabled={submitting}>{submitting ? "Memproses…" : "Masuk ke panel"}</button>
+            <button className="btn btn-primary" type="submit" disabled={submitting}>{submitting ? "Memproses…" : "Masuk"}</button>
             <p className="form-note mono">Hanya untuk pengurus redaksi. Sesi berakhir otomatis setelah 12 jam.</p>
           </form>
         </div>

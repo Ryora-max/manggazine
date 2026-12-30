@@ -49,7 +49,7 @@ export function Header({ aktif = "", tickerItems = [] }: HeaderProps) {
           <div className="head-actions">
             <form className="head-search" role="search" action="/cari" method="get">
               <label className="sr-only" htmlFor="q-head">Cari berita</label>
-              <input id="q-head" type="search" name="q" placeholder="Cari berita…" autoComplete="off" />
+              <input id="q-head" type="search" name="q" placeholder="Cari berita atau tagar…" autoComplete="off" />
               <button type="submit" className="head-search-btn" aria-label="Cari">
                 <span dangerouslySetInnerHTML={{ __html: svgSearch }} />
               </button>
@@ -96,7 +96,7 @@ export function Header({ aktif = "", tickerItems = [] }: HeaderProps) {
                 </li>
               ))}
               <li>
-                <a href="/rubrik">Semua Berita</a>
+                <a href="/rubrik">Indeks Berita</a>
               </li>
               <li>
                 <a href="/admin/" aria-current={aktif === "panel" ? "page" : undefined}>

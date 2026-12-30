@@ -22,7 +22,7 @@ export default async function Cari() {
           <p className="kicker mono">Pencarian</p>
           <h1 className="rub-title display">Cari di Manggazine</h1>
           <form className="cari-form" id="form-cari" role="search" action="/cari" method="get">
-            <label className="field-label" htmlFor="q-cari">Kata kunci, judul, atau tag</label>
+            <label className="field-label" htmlFor="q-cari">Kata kunci, judul, atau tagar</label>
             <div className="field-row">
               <input className="input" id="q-cari" type="search" name="q" placeholder="Misalnya: lapak buku, mangga, zine…" autoComplete="off" />
               <button className="btn btn-primary" type="submit">Cari <span dangerouslySetInnerHTML={{ __html: svgSearch }} /></button>

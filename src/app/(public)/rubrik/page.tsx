@@ -5,7 +5,7 @@ import { esc } from "@/lib/format";
 import { imgUrl } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Semua Berita",
+  title: "Indeks Berita",
   description: "Semua liputan, catatan, dan opini yang diterbitkan Manggazine.",
 };
 
@@ -22,14 +22,14 @@ export default async function RubrikIndex() {
         <div className="wrap">
           <p className="kicker mono">Indeks berita</p>
           <div className="rub-head-row">
-            <h1 className="rub-title display">Semua Berita</h1>
-            <p className="rub-desc">Semua liputan, catatan, dan opini yang diterbitkan Manggazine, diurutkan dari yang terbaru.</p>
+            <h1 className="rub-title display">Indeks Berita</h1>
+            <p className="rub-desc">Seluruh liputan, catatan, dan opini yang diterbitkan Manggazine, diurutkan dari yang terbaru.</p>
           </div>
         </div>
       </section>
       <section className="section section-rubrik" data-daftar aria-labelledby="daftar-title">
         <div className="wrap">
-          <h2 id="daftar-title" className="sr-only">Daftar berita Semua Berita</h2>
+          <h2 id="daftar-title" className="sr-only">Daftar berita Indeks Berita</h2>
           <nav className="filter-bar" aria-label="Pilih rubrik">
             <a className="chip chip-btn chip-plain" href="/rubrik" aria-current="page">Semua</a>
             {KAT.kota && <a className="chip chip-btn" data-kat="kota" href={urlRubrik("kota")}>{esc(KAT.kota.label)}</a>}

@@ -23,7 +23,7 @@ export default function Donasi() {
           <p className="kicker mono">Dukung Kolektif</p>
           <div className="rub-head-row">
             <h1 className="rub-title display">Menopang Keberlangsungan Mangga Zine</h1>
-            <p className="rub-desc">Mangga Zine beroperasi 100% mandiri dan non komersil. Dukungan pembaca menopang program-program kolektif kami di Indramayu.</p>
+            <p className="rub-desc">Mangga Zine beroperasi 100% mandiri dan non-komersil. Dukungan pembaca menopang program kolektif kami di Indramayu.</p>
           </div>
         </div>
       </section>
@@ -46,7 +46,7 @@ export default function Donasi() {
 
           <aside className="donasi-cta" aria-label="Cara berdonasi">
             <p className="mono donasi-cta-kicker">Cara Berdonasi</p>
-            <p>Untuk saat ini, konfirmasi dan detail metode donasi (transfer bank, QRIS, atau kanal pembayaran lain) diatur langsung oleh kolektif.</p>
+            <p>Untuk saat ini, konfirmasi dan detail metode donasi (transfer bank, QRIS, atau kanal pembayaran lain) dapat disepakati langsung dengan kolektif.</p>
             <p>Sapa kami lewat DM Instagram <a href={SITUS.ig} target="_blank" rel="noopener">{esc(SITUS.igHandle)}</a> atau email ke <a href={`mailto:${SITUS.email}`}>{esc(SITUS.email)}</a>, dan tuliskan niat donasi Anda. Kami akan mengirimkan petunjuk transfer — nominal berapapun sangat berarti bagi kami.</p>
             <div className="band-actions">
               <a className="btn btn-primary" href={SITUS.ig} target="_blank" rel="noopener">DM Instagram <span dangerouslySetInnerHTML={{ __html: svgUpRight }} /></a>

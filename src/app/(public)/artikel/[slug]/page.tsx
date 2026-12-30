@@ -70,7 +70,7 @@ export default async function Artikel({ params }: { params: { slug: string } }) 
               <span className="avatar display" aria-hidden="true">{esc((a.penulis || "M").trim().charAt(0).toUpperCase() || "M")}</span>
               <div>
                 <p className="byline-name">{esc(a.penulis)}</p>
-                <p className="byline-role mono">{esc(a.peran || "Redaksi Manggazine")}</p>
+                <p className="byline-role mono">{esc(a.peran || "Redaksi")}</p>
               </div>
             </div>
           </div>
@@ -91,7 +91,7 @@ export default async function Artikel({ params }: { params: { slug: string } }) 
               <div dangerouslySetInnerHTML={{ __html: shareBtns() }} />
             </div>
             <div className="side-box">
-              <h2 className="side-box-h mono">Baca juga</h2>
+              <h2 className="side-box-h mono">Baca Juga</h2>
               <ul className="side-links">
                 {related.map((r) => (
                   <li key={r.slug}>
@@ -105,7 +105,7 @@ export default async function Artikel({ params }: { params: { slug: string } }) 
             </div>
             <div className="side-box side-box-cta" data-kat="opini">
               <p className="mono side-cta-kicker">Punya cerita?</p>
-              <p>Kirim tulisanmu ke redaksi Manggazine.</p>
+              <p>Kirimkan tulisanmu ke redaksi Manggazine.</p>
               <a className="link-arrow link-arrow-light" href="/tentang#kirim">
                 Kirim tulisan <span dangerouslySetInnerHTML={{ __html: svgArrow }} />
               </a>
@@ -114,7 +114,7 @@ export default async function Artikel({ params }: { params: { slug: string } }) 
         </div>
         <footer className="art-foot wrap wrap-narrow">
           <div className="tag-row">
-            <span className="mono tag-label">Tag</span>
+            <span className="mono tag-label">Tagar</span>
             <ul className="tags">
               {(a.tags || []).map((t, i) => (
                 <li key={i}><a href={`/cari?q=${encodeURIComponent(t)}`}>#{esc(t)}</a></li>
@@ -128,7 +128,7 @@ export default async function Artikel({ params }: { params: { slug: string } }) 
         <div className="wrap">
           <header className="sec-head">
             <div className="sec-head-main">
-              <p className="kicker mono">Baca juga</p>
+              <p className="kicker mono">Baca Juga</p>
               <h2 id="related-title" className="sec-title display">Tulisan lain dari Manggazine</h2>
             </div>
             <a className="link-arrow" href={urlRubrik(k.id)}>Semua {esc(k.label)} <span dangerouslySetInnerHTML={{ __html: svgArrow }} /></a>

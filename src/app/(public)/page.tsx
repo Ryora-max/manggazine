@@ -22,7 +22,7 @@ export default async function Home() {
     return (
       <section className="section">
         <div className="wrap wrap-narrow">
-          <p className="mono">Belum ada artikel. Gunakan panel redaksi untuk membuat tulisan pertama.</p>
+          <p className="mono">Belum ada artikel yang diterbitkan. Silakan kunjungi panel redaksi untuk membuat tulisan pertama.</p>
         </div>
       </section>
     );
@@ -112,7 +112,7 @@ export default async function Home() {
               <p className="kicker mono">01 — Kabar terbaru</p>
               <h2 id="terbaru-title" className="sec-title display">Kabar dari Kota Mangga</h2>
             </div>
-            <p className="sec-desc">Liputan, catatan lapangan, dan suara warga yang baru saja kami terbitkan. Tanpa tunggu sorotan.</p>
+            <p className="sec-desc">Liputan, catatan lapangan, dan suara warga yang baru saja diterbitkan. Tanpa perlu menunggu sorotan.</p>
           </header>
           <div className="filter-bar" role="group" aria-label="Saring berdasarkan rubrik">
             <button className="chip chip-btn chip-plain" type="button" data-filter="all" aria-pressed="true">Semua</button>
@@ -170,8 +170,8 @@ export default async function Home() {
         <div className="wrap band-grid">
           <div>
             <p className="kicker mono">02 — Usik &amp; perjuangan</p>
-            <h2 id="zine-title" className="sec-title display">Zine, lapak buku, dan ruang baca yang berpindah.</h2>
-            <p className="band-lead">Kami percaya pengetahuan tidak seharusnya menunggu di rak berdebu. Zine difotokopi lalu dipinjamkan, buku dibawa ke alun-alun, dan ingatan dirawat bersama lewat bacaan serta diskusi kecil.</p>
+            <h2 id="zine-title" className="sec-title display">Zine, lapak buku, dan ruang baca bergerak.</h2>
+            <p className="band-lead">Kami percaya pengetahuan tidak seharusnya menunggu di rak berdebu. Zine difotokopi lalu dipinjamkan, buku dibawa ke alun-alun, dan ingatan dirawat bersama melalui bacaan serta diskusi kecil.</p>
             <div className="band-actions">
               <a className="btn btn-accent" href={urlRubrik("literasi")}>Baca rubrik Literasi <span dangerouslySetInnerHTML={{ __html: svgArrow }} /></a>
               <a className="btn btn-line" href="/tentang#kirim">Ajukan kolaborasi</a>
@@ -241,7 +241,7 @@ export default async function Home() {
           <div className="newsletter-copy">
             <p className="kicker mono">04 — Surat mingguan</p>
             <h2 id="newsletter-title" className="sec-title display">Surat dari Kota Mangga</h2>
-            <p>Satu email tiap Jumat: catatan lapangan, kabar lapak buku, dan tulisan pilihan redaksi. Gratis, tanpa spam.</p>
+            <p>Satu email setiap Jumat: catatan lapangan, kabar lapak buku, dan tulisan pilihan redaksi. Gratis, tanpa spam.</p>
           </div>
           <form className="newsletter js-newsletter" noValidate action={`mailto:${SITUS.email}?subject=Langganan%20Surat%20Kota%20Mangga&body=Halo%20redaksi%2C%0D%0A%0D%0ASaya%20ingin%20berlangganan%20surat%20mingguan%20dari%20Kota%20Mangga.`}>
             <label className="field-label" htmlFor="nl-email">Alamat email</label>

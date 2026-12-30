@@ -3,9 +3,9 @@
 
 export const SITUS = {
   nama: "Manggazine",
-  tagline: "Fringe voices sustaining resistance",
+  tagline: "Suara warga dari pinggir Kota Mangga",
   deskripsi:
-    "MANGG(A) ZINE / Manggazine adalah kolektif zine dan media warga dari Indramayu: kabar kota, budaya, musik, literasi, ekonomi, pesisir, dan suara pinggir yang menolak diam.",
+    "Manggazine (MANGG(A) ZINE) adalah kolektif zine dan media warga dari Indramayu: kabar kota, budaya, musik, literasi, ekonomi, pesisir, dan suara pinggir yang menolak diam.",
   ig: "https://www.instagram.com/manggazine_/",
   igHandle: "@manggazine_",
   email: "redaksi@manggazine.example", // ganti dengan email resmi redaksi (belum diberikan user)
@@ -16,32 +16,32 @@ export const KATEGORI = [
   {
     id: "kota",
     label: "Kota",
-    desc: "Denyut harian Indramayu: layanan publik, ruang kota, dan kebijakan yang terasa sampai ke kampung.",
+    desc: "Kehidupan sehari-hari di Indramayu: layanan publik, ruang kota, dan kebijakan yang berdampak langsung bagi warga.",
   },
   {
     id: "budaya",
     label: "Budaya",
-    desc: "Topeng, tradisi, musik, dan ekspresi warga Kota Mangga yang terus dirawat.",
+    desc: "Topeng, tradisi, musik, dan ekspresi budaya warga Kota Mangga yang terus dirawat.",
   },
   {
     id: "musik",
     label: "Musik",
-    desc: "Skena musik Indramayu: musisi, band, komunitas, album, lagu, konser, dan ulasan gigs.",
+    desc: "Skena musik Indramayu: musisi, band, komunitas, album, lagu, konser, dan ulasan pertunjukan.",
   },
   {
     id: "literasi",
     label: "Literasi",
-    desc: "Zine, lapak buku, perpustakaan kampung, dan gerakan membaca di pinggiran.",
+    desc: "Zine, lapak buku, perpustakaan kampung, dan gerakan membaca di pinggiran kota.",
   },
   {
     id: "ekonomi",
     label: "Ekonomi",
-    desc: "Mangga, pasar, UMKM, dan cara warga bertahan di tengah perubahan.",
+    desc: "Mangga, pasar, UMKM, dan cara warga bertahan di tengah perubahan ekonomi.",
   },
   {
     id: "pesisir",
     label: "Pesisir",
-    desc: "Catatan dari garis pantai: nelayan, tambak, abrasi, dan hidup yang bergantung pada laut.",
+    desc: "Catatan dari garis pantai: nelayan, tambak, abrasi, dan kehidupan yang bergantung pada laut.",
   },
   {
     id: "opini",
@@ -67,7 +67,7 @@ export const AGENDA = [
   },
   {
     kapan: "Setiap September",
-    apa: "Aksi simbolik & pembacaan puisi",
+    apa: "Aksi simbolik dan pembacaan puisi",
     di: "Tugu Perjuangan Indramayu",
   },
 ];
@@ -77,25 +77,25 @@ export const NILAI = [
     id: "kabar",
     no: "01",
     judul: "Ruang Kabar",
-    isi: "Memberitakan apa yang terjadi di Indramayu dari sudut pandang warga: jujur, kontekstual, dan dekat dengan keseharian.",
+    isi: "Menyampaikan peristiwa di Indramayu dari sudut pandang warga: jujur, kontekstual, dan dekat dengan keseharian.",
   },
   {
     id: "zine",
     no: "02",
     judul: "Zine & Publikasi",
-    isi: "Menerbitkan tulisan, gambar, dan gagasan lewat zine yang ditulis bersama lalu disebarkan dari tangan ke tangan.",
+    isi: "Menerbitkan tulisan, gambar, dan gagasan melalui zine yang ditulis bersama dan disebarkan dari tangan ke tangan.",
   },
   {
     id: "lapak",
     no: "03",
     judul: "Lapak Buku",
-    isi: "Membuka ruang baca di alun-alun, halaman sekolah, dan sudut kampung agar buku lebih dekat dari gawai.",
+    isi: "Membuka ruang baca di alun-alun, halaman sekolah, dan sudut kampung agar akses buku lebih mudah dijangkau.",
   },
   {
     id: "september",
     no: "04",
     judul: "September Hitam",
-    isi: "Merawat ingatan atas korban pelanggaran hak asasi manusia dan menolak lupa pada ketidakadilan.",
+    isi: "Merawat ingatan atas korban pelanggaran hak asasi manusia dan terus menolak lupa pada setiap ketidakadilan.",
   },
 ];
 
