@@ -4,6 +4,7 @@ import { listPosts, createPost, countPosts } from "@/lib/db/queries";
 import { parseIsi, isiKeTeks } from "@/lib/format";
 import { KAT } from "@/lib/site";
 import { slugify } from "@/lib/slugify";
+import { revalidateEditorialContent } from "@/lib/revalidate";
 
 function teks(v: unknown, maks = 200): string {
   return String(v ?? "").trim().slice(0, maks);
@@ -154,6 +155,7 @@ export async function POST(req: Request) {
     }
 
     const created = await createPost(post);
+    revalidateEditorialContent({ kategori: post.kategori, slug: post.slug });
     return NextResponse.json({ ok: true, post: created }, { status: 201 });
   } catch (e: unknown) {
     const msg = e instanceof Error ? e.message : "Gagal menyimpan tulisan.";

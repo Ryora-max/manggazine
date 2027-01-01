@@ -77,7 +77,7 @@ Artefak situs statis lama sudah dipindahkan ke folder lokal `legacy/` dan tidak 
 
 ## Newsletter
 
-Form newsletter di beranda mengirim `POST /api/subscribers`, memvalidasi email, memberi rate-limit sederhana per IP, dan menyimpan email di tabel `subscribers`. Admin dapat melihat daftar pelanggan dan menghapus alamat dari panel. Belum ada integrasi pengiriman email massal; daftar ini adalah bentuk pengumpulan pertama-pihak sampai redaksi memilih layanan newsletter.
+Form newsletter di beranda mengirim `POST /api/subscribers`, memvalidasi email, memberi rate-limit sederhana per IP, dan menyimpan email di tabel `subscribers`. Admin dapat melihat daftar pelanggan, menghapus alamat, dan mengunduh CSV dari panel. Belum ada integrasi pengiriman email massal; daftar ini adalah bentuk pengumpulan minat pertama-pihak sampai redaksi memilih proses/layanan pengiriman.
 
 ## Deploy
 
@@ -94,6 +94,7 @@ Catatan rinci awal ada di `DEPLOY.md`; dokumen arsitektur migrasi ada di `SPEC-v
 ## Keamanan dan privasi
 
 - Sesi admin memakai JWT di cookie `HttpOnly`, `SameSite=Strict`.
+- `ADMIN_PASSWORD` kosong di production membuat login admin dimatikan; `AUTH_SECRET` juga wajib diset di production.
 - Login admin dibatasi per IP.
 - Input API dinormalisasi dan divalidasi sebelum masuk database.
 - Newsletter hanya menyimpan email, sumber, dan waktu pendaftaran.

@@ -4,6 +4,7 @@ import { getPostBySlug, updatePost, deletePost, listPosts } from "@/lib/db/queri
 import { KAT } from "@/lib/site";
 import { slugify } from "@/lib/slugify";
 import { parseIsi, isiKeTeks } from "@/lib/format";
+import { revalidateEditorialContent } from "@/lib/revalidate";
 
 function teks(v: unknown, maks = 200): string { return String(v ?? "").trim().slice(0, maks); }
 function normalGambar(v: unknown): string | null {
@@ -88,6 +89,7 @@ export async function PUT(req: Request, { params }: { params: { slug: string } }
     }
 
     const updated = await updatePost(slugLama, post);
+    revalidateEditorialContent({ kategori: post.kategori, slug: post.slug, kategoriLama: lama.kategori, slugLama: lama.slug });
     return NextResponse.json({ ok: true, post: updated });
   } catch (e: any) {
     return NextResponse.json({ ok: false, error: e.message }, { status: 400 });
@@ -98,7 +100,11 @@ export async function DELETE(req: Request, { params }: { params: { slug: string 
   if (!(await isAuthenticated())) return NextResponse.json({ ok: false }, { status: 401 });
   const semua = await listPosts();
   if (semua.length <= 1) return NextResponse.json({ ok: false, error: "Tidak bisa menghapus tulisan terakhir." }, { status: 400 });
-  
-  await deletePost(slugify(params.slug));
+  const slug = slugify(params.slug);
+  const lama = await getPostBySlug(slug);
+  if (!lama) return NextResponse.json({ ok: false, error: "Tulisan tidak ditemukan." }, { status: 404 });
+
+  await deletePost(slug);
+  revalidateEditorialContent({ kategori: lama.kategori, slug: lama.slug });
   return NextResponse.json({ ok: true });
 }

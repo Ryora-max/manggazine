@@ -16,6 +16,7 @@ export default async function RubrikIndex() {
     posts = await listPosts();
   } catch {}
   const urut = [...posts].sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+  const rubrikTerisi = Object.values(KAT).filter((k) => urut.some((a) => a.kategori === k.id));
 
   return (
     <>
@@ -33,13 +34,9 @@ export default async function RubrikIndex() {
           <h2 id="daftar-title" className="sr-only">Daftar berita Indeks Berita</h2>
           <nav className="filter-bar" aria-label="Pilih rubrik">
             <a className="chip chip-btn chip-plain" href="/rubrik" aria-current="page">Semua</a>
-            {KAT.kota && <a className="chip chip-btn" data-kat="kota" href={urlRubrik("kota")}>{esc(KAT.kota.label)}</a>}
-            {KAT.budaya && <a className="chip chip-btn" data-kat="budaya" href={urlRubrik("budaya")}>{esc(KAT.budaya.label)}</a>}
-            {KAT.musik && <a className="chip chip-btn" data-kat="musik" href={urlRubrik("musik")}>{esc(KAT.musik.label)}</a>}
-            {KAT.literasi && <a className="chip chip-btn" data-kat="literasi" href={urlRubrik("literasi")}>{esc(KAT.literasi.label)}</a>}
-            {KAT.ekonomi && <a className="chip chip-btn" data-kat="ekonomi" href={urlRubrik("ekonomi")}>{esc(KAT.ekonomi.label)}</a>}
-            {KAT.pesisir && <a className="chip chip-btn" data-kat="pesisir" href={urlRubrik("pesisir")}>{esc(KAT.pesisir.label)}</a>}
-            {KAT.opini && <a className="chip chip-btn" data-kat="opini" href={urlRubrik("opini")}>{esc(KAT.opini.label)}</a>}
+            {rubrikTerisi.map((kat) => (
+              <a key={kat.id} className="chip chip-btn" data-kat={kat.id} href={urlRubrik(kat.id)}>{esc(kat.label)}</a>
+            ))}
           </nav>
           <div className="grid grid-3" data-list data-page="6">
             {urut.map((a, i) => (

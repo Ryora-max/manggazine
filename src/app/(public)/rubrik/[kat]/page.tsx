@@ -21,6 +21,7 @@ export default async function RubrikKat({ params }: { params: { kat: string } })
     posts = await listPosts();
   } catch {}
   const daftar = posts.filter((a) => a.kategori === k.id).sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+  const rubrikTerisi = Object.values(KAT).filter((kat) => kat.id === k.id || posts.some((a) => a.kategori === kat.id));
 
   return (
     <>
@@ -38,12 +39,18 @@ export default async function RubrikKat({ params }: { params: { kat: string } })
           <h2 id="daftar-title" className="sr-only">Daftar berita {esc(k.label)}</h2>
           <nav className="filter-bar" aria-label="Pilih rubrik">
             <a className="chip chip-btn chip-plain" href="/rubrik">Semua</a>
-            {Object.values(KAT).map((kat) => (
+            {rubrikTerisi.map((kat) => (
               <a key={kat.id} className="chip chip-btn" data-kat={kat.id} href={urlRubrik(kat.id)} aria-current={kat.id === k.id ? "page" : undefined}>
                 {esc(kat.label)}
               </a>
             ))}
           </nav>
+          {daftar.length === 0 && (
+            <div className="cari-empty">
+              <h2>Belum ada tulisan di rubrik ini.</h2>
+              <p>Nanti tulisan {esc(k.label)} yang sudah diterbitkan akan muncul di sini. Untuk sekarang, jelajahi rubrik lain atau kembali ke indeks berita.</p>
+            </div>
+          )}
           <div className="grid grid-3" data-list data-page="6">
             {daftar.map((a, i) => (
               <article key={a.slug} className="card" data-kat={KAT[a.kategori].id} data-hidden={i >= 6}>

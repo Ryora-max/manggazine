@@ -3,7 +3,11 @@ import { KATEGORI, SITUS, TAHUN, urlRubrik } from "@/lib/site";
 import { esc } from "@/lib/format";
 import { svgUpRight } from "@/lib/utils";
 
-export function Footer() {
+interface FooterProps {
+  rubrikItems?: Array<{ id: string; label: string }>;
+}
+
+export function Footer({ rubrikItems = KATEGORI }: FooterProps) {
   return (
     <footer className="site-foot">
       <div className="wrap foot-grid">
@@ -22,7 +26,7 @@ export function Footer() {
         <nav className="foot-col" aria-label="Rubrik">
           <h2 className="foot-h mono">Rubrik</h2>
           <ul>
-            {KATEGORI.map((k) => (
+            {rubrikItems.map((k) => (
               <li key={k.id}>
                 <a href={urlRubrik(k.id)}>{esc(k.label)}</a>
               </li>

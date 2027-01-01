@@ -18,6 +18,9 @@ Situs live: https://manggazine.vercel.app, auto-deploy dari GitHub `main` (`Ryor
 - Halaman `/zine` sempat dibuat sebagai arsip sementara, tetapi dihapus lagi karena belum ada materi edisi asli. Jika suatu saat edisi nyata tersedia, baru buat ulang arsipnya.
 - Pencarian `/cari` sekarang menyuntikkan indeks dari database saat render; `public/assets/js/search-index.js` statis sudah tidak dipakai.
 - Rubrik `berita` sudah ditambahkan ke daftar kategori panel admin.
+- Mutation artikel sekarang memanggil `revalidateEditorialContent` agar `/`, `/rubrik`, `/cari`, rubrik terkait, artikel terkait, dan sitemap di-invalidasi setelah create/update/delete.
+- Copy newsletter tidak lagi menjanjikan email mingguan; panel admin punya unduh CSV pelanggan. Production menolak login admin jika `ADMIN_PASSWORD` kosong dan menolak membuat sesi jika `AUTH_SECRET` kosong.
+- Rubrik tanpa tulisan disembunyikan dari count/filter serta navigasi/footer; halaman rubrik kosong menampilkan empty state.
 
 ## Perawatan penting
 

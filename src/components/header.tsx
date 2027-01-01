@@ -7,9 +7,10 @@ import { ThemeToggle } from "@/components/theme-toggle";
 interface HeaderProps {
   aktif?: string;
   tickerItems?: Array<{ judul: string; slug: string }>;
+  rubrikItems?: Array<{ id: string; label: string }>;
 }
 
-export function Header({ aktif = "", tickerItems = [] }: HeaderProps) {
+export function Header({ aktif = "", tickerItems = [], rubrikItems = KATEGORI }: HeaderProps) {
   const nav = [
     { id: "beranda", label: "Beranda", href: "/" },
     { id: "rubrik", label: "Rubrik", href: "/rubrik" },
@@ -108,7 +109,7 @@ export function Header({ aktif = "", tickerItems = [] }: HeaderProps) {
             </ul>
             <p className="menu-kicker mono">Rubrik</p>
             <ul className="menu-rubrik">
-              {KATEGORI.map((k) => (
+              {rubrikItems.map((k) => (
                 <li key={k.id}>
                   <a className="chip" data-kat={k.id} href={urlRubrik(k.id)}>
                     {esc(k.label)}

@@ -183,6 +183,7 @@ export default async function Home() {
           <div className="filter-bar">
             {Object.values(KAT).map((k) => {
               const n = urut.filter((a) => a.kategori === k.id).length;
+              if (n === 0) return null;
               return (
                 <a key={k.id} className="chip chip-count" href={urlRubrik(k.id)}>
                   {esc(k.label)} <span className="chip-n mono" aria-label={`${n} tulisan`}>{n}</span>
@@ -266,15 +267,15 @@ export default async function Home() {
       <section className="band band-yellow" aria-labelledby="newsletter-title">
         <div className="wrap newsletter-grid">
           <div className="newsletter-copy">
-            <p className="kicker mono">04 — Surat mingguan</p>
+            <p className="kicker mono">04 — Surat pembaca</p>
             <h2 id="newsletter-title" className="sec-title display">Surat dari Kota Mangga</h2>
-            <p>Satu email setiap Jumat: catatan lapangan, kabar lapak buku, dan tulisan pilihan redaksi. Gratis, tanpa spam.</p>
+            <p>Kami sedang menyiapkan surat email redaksi. Daftarkan alamatmu; kami akan mengabari saat surat pertama siap dikirim. Gratis, tanpa spam.</p>
           </div>
           <form className="newsletter js-newsletter" noValidate>
             <label className="field-label" htmlFor="nl-email">Alamat email</label>
             <div className="field-row">
               <input className="input" type="email" id="nl-email" name="email" autoComplete="email" placeholder="nama@email.com" required aria-describedby="nl-err" />
-              <button className="btn btn-primary" type="submit">Langganan <span dangerouslySetInnerHTML={{ __html: svgArrow }} /></button>
+              <button className="btn btn-primary" type="submit">Daftar <span dangerouslySetInnerHTML={{ __html: svgArrow }} /></button>
             </div>
             <p className="field-error" id="nl-err" data-error></p>
             <p className="form-status" role="status" data-status></p>

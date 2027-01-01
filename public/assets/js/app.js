@@ -324,7 +324,7 @@
         });
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.ok) {
-          status.textContent = data.already ? "Email ini sudah terdaftar. Terima kasih." : "Terdaftar. Surat dari Kota Mangga akan dikirim ke emailmu.";
+          status.textContent = data.already ? "Email ini sudah terdaftar. Terima kasih." : "Terdaftar. Kami akan mengabari saat surat pertama siap dikirim.";
           input.value = "";
         } else {
           err.textContent = data.error || "Gagal mendaftar. Coba lagi sebentar lagi.";

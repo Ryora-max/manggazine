@@ -10,7 +10,10 @@ export async function POST(req: Request) {
 
     const body = await req.json();
     const sandi = String(body.sandi ?? "").trim();
-    const expected = process.env.ADMIN_PASSWORD || "manggazine123";
+    const expected = process.env.ADMIN_PASSWORD || (process.env.NODE_ENV === "production" ? "" : "manggazine123");
+    if (!expected) {
+      return NextResponse.json({ ok: false, error: "Panel redaksi belum dikonfigurasi. Hubungi pengelola situs." }, { status: 500 });
+    }
 
     if (sandi !== expected) {
       await recordFailedLogin(ip);

@@ -281,6 +281,23 @@ function AdminPanel({ onLogout }: { onLogout: () => void }) {
     }
   };
 
+  const downloadSubscribersCsv = () => {
+    if (!subscribers.length) return;
+    const escCsv = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const rows = [
+      ["email", "sumber", "tanggal_daftar"],
+      ...subscribers.map((s) => [s.email, s.source, s.createdAt]),
+    ];
+    const csv = rows.map((row) => row.map(escCsv).join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `pelanggan-manggazine-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   const handleLogout = async () => {
     await fetch("/api/auth/logout", { method: "POST" });
     onLogout();
@@ -461,7 +478,10 @@ function AdminPanel({ onLogout }: { onLogout: () => void }) {
             )}
           </div>
           <div className="side-box admin-subs">
-            <h2 className="side-box-h mono">Pelanggan surat ({subscribers.length})</h2>
+            <div className="admin-subs-head">
+              <h2 className="side-box-h mono">Pelanggan surat ({subscribers.length})</h2>
+              {subscribers.length > 0 && <button type="button" className="btn btn-sm btn-outline" onClick={downloadSubscribersCsv}>Unduh CSV</button>}
+            </div>
             {subsLoading ? (
               <p className="form-note mono">Memuat…</p>
             ) : subscribers.length ? (

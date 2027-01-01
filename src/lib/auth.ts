@@ -12,7 +12,7 @@ function getSecret(): Uint8Array {
   if (!secret) {
     // In production, AUTH_SECRET must be set. Fallback only for local dev.
     if (process.env.NODE_ENV === "production") {
-      console.error("[AUTH] AUTH_SECRET is missing in production! Using insecure fallback.");
+      throw new Error("AUTH_SECRET wajib diset di production.");
     }
     const fallback = process.env.ADMIN_PASSWORD || "dev-secret-change-me";
     return new TextEncoder().encode(fallback);
