@@ -13,7 +13,6 @@ export function Header({ aktif = "", tickerItems = [] }: HeaderProps) {
   const nav = [
     { id: "beranda", label: "Beranda", href: "/" },
     { id: "rubrik", label: "Rubrik", href: "/rubrik" },
-    { id: "zine", label: "Zine", href: "/zine" },
     { id: "tentang", label: "Tentang", href: "/tentang" },
     { id: "donasi", label: "Donasi", href: "/donasi" },
   ];

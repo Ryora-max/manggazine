@@ -13,7 +13,6 @@ Situs media warga dan zine untuk kolektif **Manggazine** di Indramayu. Visualnya
 - Halaman Tentang berisi panduan penulisan. **Form kirim tulisan sudah dihapus**; naskah dikirim langsung ke email redaksi `manggazine6@gmail.com` dengan template `mailto:`.
 - Newsletter pertama-pihak: alamat email disimpan ke tabel `subscribers` dan bisa dilihat/dihapus dari panel admin.
 - Panel admin `/admin` untuk login, membuat, menyunting, menghapus tulisan, mengunggah gambar, dan mengelola pelanggan newsletter.
-- Halaman arsip `/zine` untuk status edisi cetak dan dokumentasi materi arsip yang masih dibutuhkan.
 - Mode terang/gelap, responsif, gaya cetak, `prefers-reduced-motion`, dan dukungan forced-colors.
 
 ## Menjalankan lokal
@@ -54,7 +53,7 @@ npm run db:seed     # mengisi database dengan artikel seed
 ## Struktur utama
 
 ```text
-src/app/(public)/          halaman publik: beranda, rubrik, artikel, tentang, zine, donasi, cari
+src/app/(public)/          halaman publik: beranda, rubrik, artikel, tentang, donasi, cari
 src/app/admin/             panel redaksi dan login admin
 src/app/api/               API auth, posts, upload, dan subscribers
 src/components/            header, footer, theme toggle
@@ -88,7 +87,7 @@ Situs ini dimaksudkan untuk Vercel.
 2. Import/proyeksikan repo di Vercel dengan preset **Next.js**.
 3. Set environment variables database, auth, dan storage.
 4. Pastikan schema database sudah dibuat/diperbarui (`npm run db:push` atau SQL migrasi yang relevan).
-5. Deploy, lalu cek `/`, `/tentang#kirim`, `/zine`, `/admin`, dan beberapa artikel.
+5. Deploy, lalu cek `/`, `/tentang#kirim`, `/admin`, dan beberapa artikel.
 
 Catatan rinci awal ada di `DEPLOY.md`; dokumen arsitektur migrasi ada di `SPEC-vercel-rewrite.md`.
 

@@ -15,7 +15,7 @@ Situs live: https://manggazine.vercel.app, auto-deploy dari GitHub `main` (`Ryor
 - Newsletter bukan `mailto:` lagi: email disimpan ke tabel Neon `subscribers`, dengan API `/api/subscribers` dan daftar pelanggan di panel admin.
 - Migrasi database `drizzle/0001_amazing_dark_phoenix.sql` membuat tabel `subscribers`; tabel sudah dibuat di database yang memakai `.env.local` saat pengerjaan.
 - Gambar publik sudah memakai `next/image`.
-- Halaman `/zine` sudah ada sebagai arsip sementara. Masih perlu materi asli: sampul tiap edisi, nomor/tema/tanggal, daftar isi, kontributor, PDF/scan, dan status distribusi.
+- Halaman `/zine` sempat dibuat sebagai arsip sementara, tetapi dihapus lagi karena belum ada materi edisi asli. Jika suatu saat edisi nyata tersedia, baru buat ulang arsipnya.
 - Pencarian `/cari` sekarang menyuntikkan indeks dari database saat render; `public/assets/js/search-index.js` statis sudah tidak dipakai.
 - Rubrik `berita` sudah ditambahkan ke daftar kategori panel admin.
 
