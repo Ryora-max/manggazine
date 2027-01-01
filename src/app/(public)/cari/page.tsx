@@ -1,8 +1,7 @@
 import { Metadata } from "next";
 import { listPosts } from "@/lib/db/queries";
-import { SITUS } from "@/lib/site";
-import { esc } from "@/lib/format";
-import { svgSearch, svgArrow } from "@/lib/utils";
+import { KAT, tglPendek, urlArtikel, urlRubrik } from "@/lib/site";
+import { svgSearch } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Cari Berita",
@@ -14,6 +13,27 @@ export default async function Cari() {
   try {
     posts = await listPosts();
   } catch {}
+
+  const dataCari = posts.map((a) => {
+    const k = KAT[a.kategori];
+    const label = k?.label || a.kategori;
+    return {
+      judul: a.judul,
+      ringkasan: a.ringkasan,
+      kategori: a.kategori,
+      label,
+      tanggal: a.tanggal,
+      tanggalTeks: tglPendek(a.tanggal),
+      baca: a.baca,
+      penulis: a.penulis,
+      gambar: a.gambar || null,
+      coverWord: a.coverWord || "",
+      url: urlArtikel(a.slug),
+      rubrikUrl: urlRubrik(a.kategori),
+      teks: [a.judul, a.ringkasan, label, (a.tags || []).join(" ")].join(" ").toLowerCase(),
+    };
+  });
+  const dataCariJson = JSON.stringify(dataCari).replace(/</g, "\\u003c");
 
   return (
     <>
@@ -46,7 +66,7 @@ export default async function Cari() {
           </noscript>
         </div>
       </section>
-      <script src="/assets/js/search-index.js" defer></script>
+      <script dangerouslySetInnerHTML={{ __html: `window.MANGGACARI=${dataCariJson};` }} />
     </>
   );
 }

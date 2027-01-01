@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Image from "next/image";
 import { listPosts } from "@/lib/db/queries";
 import { KAT, SITUS, urlArtikel, urlRubrik, tglPendek } from "@/lib/site";
 import { esc } from "@/lib/format";
@@ -48,7 +49,7 @@ export default async function RubrikKat({ params }: { params: { kat: string } })
               <article key={a.slug} className="card" data-kat={KAT[a.kategori].id} data-hidden={i >= 6}>
                 {a.gambar ? (
                   <a className="card-media" href={urlArtikel(a.slug)} tabIndex={-1} aria-hidden="true" aria-label={esc(a.judul)}>
-                    <img src={imgUrl(a.gambar)} alt={esc(a.judul)} width="1200" height="800" loading="lazy" decoding="async" />
+                    <Image src={imgUrl(a.gambar)} alt={esc(a.judul)} width={1200} height={800} sizes="(max-width: 760px) 100vw, 340px" />
                   </a>
                 ) : (
                   <a className="card-media card-cover" href={urlArtikel(a.slug)} tabIndex={-1} aria-hidden="true" aria-label={esc(a.judul)}>

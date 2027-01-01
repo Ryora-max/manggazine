@@ -1,8 +1,16 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import Image from "next/image";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+
+interface SubscriberItem {
+  id: number;
+  email: string;
+  source: string;
+  createdAt: string;
+}
 
 interface PostItem {
   slug: string;
@@ -22,6 +30,7 @@ interface PostItem {
 }
 
 const KATEGORI_LIST = [
+  { id: "berita", label: "Berita" },
   { id: "kota", label: "Kota" },
   { id: "budaya", label: "Budaya" },
   { id: "musik", label: "Musik" },
@@ -107,7 +116,9 @@ function LoginForm({ onLogin }: { onLogin: () => void }) {
 
 function AdminPanel({ onLogout }: { onLogout: () => void }) {
   const [posts, setPosts] = useState<PostItem[]>([]);
+  const [subscribers, setSubscribers] = useState<SubscriberItem[]>([]);
   const [listLoading, setListLoading] = useState(true);
+  const [subsLoading, setSubsLoading] = useState(true);
   const [editingSlug, setEditingSlug] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
@@ -130,7 +141,17 @@ function AdminPanel({ onLogout }: { onLogout: () => void }) {
     }
   }, []);
 
-  useEffect(() => { loadPosts(); }, [loadPosts]);
+  const loadSubscribers = useCallback(async () => {
+    try {
+      const res = await fetch("/api/subscribers");
+      const data = await res.json();
+      if (data.ok) setSubscribers(data.subscribers);
+    } catch {} finally {
+      setSubsLoading(false);
+    }
+  }, []);
+
+  useEffect(() => { loadPosts(); loadSubscribers(); }, [loadPosts, loadSubscribers]);
 
   const resetForm = () => {
     setEditingSlug(null);
@@ -248,6 +269,18 @@ function AdminPanel({ onLogout }: { onLogout: () => void }) {
     }
   };
 
+  const handleDeleteSubscriber = async (id: number) => {
+    if (!confirm("Hapus email ini dari daftar pelanggan?")) return;
+    try {
+      const res = await fetch("/api/subscribers", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "Gagal menghapus pelanggan.");
+      await loadSubscribers();
+    } catch (e: any) {
+      setError(e.message || "Gagal menghapus pelanggan.");
+    }
+  };
+
   const handleLogout = async () => {
     await fetch("/api/auth/logout", { method: "POST" });
     onLogout();
@@ -359,7 +392,7 @@ function AdminPanel({ onLogout }: { onLogout: () => void }) {
               </div>
               {gambar && (
                 <div className="admin-preview">
-                  <img src={gambar} alt="Pratinjau gambar" width={480} height={320} />
+                  <Image src={gambar} alt="Pratinjau gambar" width={480} height={320} unoptimized={gambar.startsWith("blob:") || gambar.startsWith("data:")} />
                   <button
                     className="btn btn-sm btn-outline"
                     type="button"
@@ -425,6 +458,26 @@ function AdminPanel({ onLogout }: { onLogout: () => void }) {
                   </li>
                 ))}
               </ul>
+            )}
+          </div>
+          <div className="side-box admin-subs">
+            <h2 className="side-box-h mono">Pelanggan surat ({subscribers.length})</h2>
+            {subsLoading ? (
+              <p className="form-note mono">Memuat…</p>
+            ) : subscribers.length ? (
+              <ul className="admin-list admin-sub-list">
+                {subscribers.map((s) => (
+                  <li key={s.id} className="admin-item admin-sub-item">
+                    <div className="admin-item-info">
+                      <strong className="admin-sub-email">{s.email}</strong>
+                      <span className="admin-item-meta">{new Date(s.createdAt).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })}</span>
+                    </div>
+                    <button type="button" className="btn btn-sm btn-outline" onClick={() => handleDeleteSubscriber(s.id)}>Hapus</button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="admin-empty">Belum ada pelanggan.</p>
             )}
           </div>
         </aside>

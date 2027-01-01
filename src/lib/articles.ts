@@ -1,4 +1,4 @@
-// Re-export sample articles from content.mjs for seeding and fallback.
-import { ARTIKEL as RAW } from "../../tools/content.mjs";
+// Data seed artikel untuk seeding dan fallback.
+import { ARTIKEL as RAW } from "./articles-data.mjs";
 
 export const ARTIKEL: any[] = RAW;

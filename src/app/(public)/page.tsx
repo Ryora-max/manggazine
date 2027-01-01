@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Image from "next/image";
 import { listPosts } from "@/lib/db/queries";
 import { KAT, SITUS, urlArtikel, urlRubrik, tglPendek, AGENDA } from "@/lib/site";
 import { burstSVG, sealSVG, svgArrow, imgUrl } from "@/lib/utils";
@@ -62,7 +63,7 @@ export default async function Home() {
             <p className="hero-deck">{esc(utama.ringkasan)}</p>
             <a className="hero-visual" href={urlArtikel(utama.slug)} tabIndex={-1} aria-hidden="true" aria-label={esc(utama.judul)}>
               {utama.gambar ? (
-                <img src={imgUrl(utama.gambar)} alt={esc(utama.judul)} width="1600" height="1000" loading="eager" decoding="async" />
+                <Image src={imgUrl(utama.gambar)} alt={esc(utama.judul)} width={1600} height={1000} priority sizes="(max-width: 900px) 100vw, 900px" />
               ) : (
                 <span className="card-cover hero-visual-cover" data-kat={utama.kategori}>
                   <span className="cover-top mono">{esc(KAT[utama.kategori].label)} / Manggazine</span>
@@ -94,7 +95,7 @@ export default async function Home() {
                   <span className="side-no mono" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                   <a className="side-thumb" href={urlArtikel(a.slug)} tabIndex={-1} aria-hidden="true" aria-label={esc(a.judul)}>
                     {a.gambar ? (
-                      <img src={imgUrl(a.gambar)} alt={esc(a.judul)} width="1200" height="800" loading="lazy" decoding="async" />
+                      <Image src={imgUrl(a.gambar)} alt={esc(a.judul)} width={1200} height={800} sizes="(max-width: 760px) 100vw, 340px" />
                     ) : (
                       <span className="side-thumb-cover" data-kat={a.kategori}>
                         {esc(a.coverWord || KAT[a.kategori].label)}
@@ -145,7 +146,7 @@ export default async function Home() {
               <article key={a.slug} className="card" data-kat={KAT[a.kategori].id} data-hidden={i >= 6}>
                 {a.gambar ? (
                   <a className="card-media" href={urlArtikel(a.slug)} tabIndex={-1} aria-hidden="true" aria-label={esc(a.judul)}>
-                    <img src={imgUrl(a.gambar)} alt={esc(a.judul)} width="1200" height="800" loading="lazy" decoding="async" />
+                    <Image src={imgUrl(a.gambar)} alt={esc(a.judul)} width={1200} height={800} sizes="(max-width: 760px) 100vw, 340px" />
                   </a>
                 ) : (
                   <a className="card-media card-cover" href={urlArtikel(a.slug)} tabIndex={-1} aria-hidden="true" aria-label={esc(a.judul)}>
@@ -218,7 +219,7 @@ export default async function Home() {
             <div className="zine-cover" aria-hidden="true">
               <div className="zine-cover-top mono">Manggazine — Zine Series</div>
               <div className="zine-cover-title display">ZINE<br/>&amp; LAPAK<br/>BUKU</div>
-              <div className="zine-cover-art"><img src="/assets/img/ilustrasi-zine.svg" alt="" width="1200" height="800" loading="lazy" decoding="async" /></div>
+              <div className="zine-cover-art"><Image src="/assets/img/ilustrasi-zine.svg" alt="" width={1200} height={800} sizes="(max-width: 900px) 100vw, 420px" /></div>
               <div className="zine-cover-foot mono">Suara pinggir dari Kota Mangga · Indramayu</div>
             </div>
             <span className="tape tape-a" aria-hidden="true"></span>
@@ -269,7 +270,7 @@ export default async function Home() {
             <h2 id="newsletter-title" className="sec-title display">Surat dari Kota Mangga</h2>
             <p>Satu email setiap Jumat: catatan lapangan, kabar lapak buku, dan tulisan pilihan redaksi. Gratis, tanpa spam.</p>
           </div>
-          <form className="newsletter js-newsletter" noValidate action={`mailto:${SITUS.email}?subject=Langganan%20Surat%20Kota%20Mangga&body=Halo%20redaksi%2C%0D%0A%0D%0ASaya%20ingin%20berlangganan%20surat%20mingguan%20dari%20Kota%20Mangga.`}>
+          <form className="newsletter js-newsletter" noValidate>
             <label className="field-label" htmlFor="nl-email">Alamat email</label>
             <div className="field-row">
               <input className="input" type="email" id="nl-email" name="email" autoComplete="email" placeholder="nama@email.com" required aria-describedby="nl-err" />

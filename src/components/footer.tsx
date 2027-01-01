@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { KATEGORI, SITUS, TAHUN, urlRubrik } from "@/lib/site";
 import { esc } from "@/lib/format";
 import { svgUpRight } from "@/lib/utils";
@@ -8,7 +9,7 @@ export function Footer() {
       <div className="wrap foot-grid">
         <div className="foot-brand">
           <a className="brand brand-foot" href="/" aria-label={`${esc(SITUS.nama)} — beranda`}>
-            <img src="/logo.png" alt="Manggazine" width="28" height="28" className="brand-logo" />
+            <Image src="/logo.png" alt="Manggazine" width={28} height={28} className="brand-logo" />
             <span className="brand-word" aria-hidden="true">Manggazine</span>
           </a>
           <p>

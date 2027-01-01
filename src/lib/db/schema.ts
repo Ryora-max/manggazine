@@ -35,5 +35,13 @@ export const loginAttempts = pgTable("login_attempts", {
   resetAt: timestamp("reset_at").notNull(),
 });
 
+export const subscribers = pgTable("subscribers", {
+  id: serial("id").primaryKey(),
+  email: varchar("email", { length: 254 }).notNull().unique(),
+  source: varchar("source", { length: 40 }).notNull().default("website"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
 export type Post = typeof posts.$inferSelect;
 export type NewPost = typeof posts.$inferInsert;
+export type Subscriber = typeof subscribers.$inferSelect;

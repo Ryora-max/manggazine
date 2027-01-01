@@ -134,7 +134,7 @@
       media.setAttribute("aria-hidden", "true");
       if (item.gambar) {
         const img = el("img");
-        img.src = "/" + item.gambar;
+        img.src = /^https?:\/\//.test(item.gambar) ? item.gambar : "/" + String(item.gambar).replace(/^\/+/, "");
         img.alt = "";
         img.width = 1200;
         img.height = 800;
@@ -288,11 +288,12 @@
     });
   }
 
-  /* ---------- newsletter (mailto) ---------- */
+  /* ---------- newsletter ---------- */
   $$(".js-newsletter").forEach((form) => {
     const input = $("input[type=email]", form);
     const err = $("[data-error]", form);
     const status = $("[data-status]", form);
+    const btn = $("button[type=submit]", form);
     if (!input || !err || !status) return;
 
     input.addEventListener("input", () => {
@@ -302,7 +303,7 @@
       }
     });
 
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const v = input.value.trim();
       if (!EMAIL_RE.test(v)) {
@@ -313,10 +314,28 @@
       }
       input.removeAttribute("aria-invalid");
       err.textContent = "";
-      status.textContent = "Membuka aplikasi emailmu untuk menyelesaikan pendaftaran…";
-      const subject = "Langganan Surat dari Kota Mangga";
-      const body = `Halo Redaksi Manggazine,\n\nSaya ingin berlangganan newsletter Surat dari Kota Mangga.\n\nEmail: ${v}\n\nTerima kasih.`;
-      window.location.href = `mailto:${EMAIL_REDAKSI}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      status.textContent = "Mendaftarkan emailmu…";
+      if (btn) btn.disabled = true;
+      try {
+        const res = await fetch("/api/subscribers", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: v }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          status.textContent = data.already ? "Email ini sudah terdaftar. Terima kasih." : "Terdaftar. Surat dari Kota Mangga akan dikirim ke emailmu.";
+          input.value = "";
+        } else {
+          err.textContent = data.error || "Gagal mendaftar. Coba lagi sebentar lagi.";
+          status.textContent = "";
+        }
+      } catch {
+        err.textContent = "Koneksi gagal. Coba lagi sebentar lagi.";
+        status.textContent = "";
+      } finally {
+        if (btn) btn.disabled = false;
+      }
     });
   });
 })();

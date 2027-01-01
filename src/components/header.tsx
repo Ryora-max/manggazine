@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { KATEGORI, SITUS, HARI_INI, urlRubrik, urlArtikel } from "@/lib/site";
 import { esc } from "@/lib/format";
 import { svgArrow, svgUpRight, svgSearch, svgMenu, svgClose } from "@/lib/utils";
@@ -12,6 +13,7 @@ export function Header({ aktif = "", tickerItems = [] }: HeaderProps) {
   const nav = [
     { id: "beranda", label: "Beranda", href: "/" },
     { id: "rubrik", label: "Rubrik", href: "/rubrik" },
+    { id: "zine", label: "Zine", href: "/zine" },
     { id: "tentang", label: "Tentang", href: "/tentang" },
     { id: "donasi", label: "Donasi", href: "/donasi" },
   ];
@@ -33,7 +35,7 @@ export function Header({ aktif = "", tickerItems = [] }: HeaderProps) {
       <header className="site-head" id="site-head">
         <div className="wrap head-row">
           <a className="brand" href="/" aria-label={`${esc(SITUS.nama)} — kembali ke beranda`}>
-            <img src="/logo.png" alt="Manggazine" width="32" height="32" className="brand-logo" />
+            <Image src="/logo.png" alt="Manggazine" width={32} height={32} className="brand-logo" priority />
             <span className="brand-word" aria-hidden="true">Manggazine</span>
           </a>
           <nav className="nav" aria-label="Navigasi utama">

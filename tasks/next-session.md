@@ -1,17 +1,27 @@
-# Lanjutan polish Manggazine — brief untuk sesi berikutnya
+# Catatan sesi berikutnya — Manggazine
 
-Konteks: situs live di https://manggazine.vercel.app, auto-deploy dari GitHub `main` (Ryora-max/manggazine). Dev: `npm run dev` (port 3000). Verifikasi: `npm run typecheck`, `npm run build`; tooling siap pakai di `scripts/` — `shots.mjs` (capture semua halaman kedua tema; `--pages=home,donasi` untuk subset), `shots-ui.mjs` (interaksi), `audit-kontras.mjs` (kontras). Dev server lokal mudah mati — restart bila ERR_CONNECTION_REFUSED.
+Situs live: https://manggazine.vercel.app, auto-deploy dari GitHub `main` (`Ryora-max/manggazine`). Aplikasi aktif adalah Next.js 14 di `src/`; artefak situs statis lama sudah dipindah ke folder lokal ter-ignore `legacy/static/`.
 
-Dunia visual: zine/poster — krem kertas, tinta, merah, kuning; JANGAN digeneralisasi. Dark mode = inversi poster (blok tinta jadi krem, aksen kuning diganti merah di dalamnya). Token sudah dipisah: `--red-fill/--yellow-fill/--on-red/--on-yellow/--gold/--surface` vs `--ink/--paper` yang membalik.
+## Perintah kerja
 
-## Daftar kerja (urutan prioritas user: semuanya)
+- Dev: `npm run dev`
+- Verifikasi: `npm run typecheck`, `npm test`, `npm run build`
+- Audit visual menyeluruh: `node tasks/audit-all.mjs` dengan `SHOTS_BASE` menunjuk server aktif
+- Audit kontras: `node scripts/audit-kontras.mjs`
 
-1. ~~**Email redaksi**~~ — selesai: `SITUS.email` kini `manggazine6@gmail.com`.
-2. ~~**Backend formulir kirim tulisan**~~ — tidak jadi/obsolete: form kirim tulisan dihapus atas instruksi user; alur sekarang panduan + email langsung ke redaksi. Newsletter (band-yellow home) masih `mailto:`; bila ingin backend, tanya user apakah tabel Neon `subscribers` atau layanan pihak ketiga.
-3. **Migrasi next/image** — 12 warning `<img>` (home, rubrik, artikel, header, footer, admin). Width/height sudah ada di markup. Setelah migrasi WAJIB capture ulang semua halaman (aspek rasio/object-fit rawan berubah) + cek hero-visual.
-4. **Verifikasi lebar menengah 768/900/1024px + panel admin** — belum pernah diverifikasi visual sama sekali. Admin berbagi style.css.
-5. **Halaman arsip zine edisi cetak** — usulan: `/zine` berisi arsip edisi (cover + daftar isi). Tanya user materi edisi yang ada.
-6. **Domain kustom** — di luar kuasa agen; user beli sendiri, lalu update `SITUS.base` di src/lib/site.ts DAN tools/content.mjs (README baris 87).
+## Status besar per 1 Januari
 
-## Sudah selesai (jangan ulang)
-Dark mode sistemik, token architecture, media hero cover-story, kartu kaya info, thumbnail Pilihan Redaksi, rubrik counts, ticker links+pause, menu mobile close, progress bar/toast/is-scrolled fixes, print/forced-colors/reduced-motion/data-enter, kontras audit lulus, rubrik Berita ditambah (KATEGORI + filter home), og:image artikel, panduan kirim tulisan lengkap, hook impeccable terpasang.
+- Form kirim tulisan sudah dihapus; pembaca diarahkan mengirim naskah langsung ke `manggazine6@gmail.com`.
+- Newsletter bukan `mailto:` lagi: email disimpan ke tabel Neon `subscribers`, dengan API `/api/subscribers` dan daftar pelanggan di panel admin.
+- Migrasi database `drizzle/0001_amazing_dark_phoenix.sql` membuat tabel `subscribers`; tabel sudah dibuat di database yang memakai `.env.local` saat pengerjaan.
+- Gambar publik sudah memakai `next/image`.
+- Halaman `/zine` sudah ada sebagai arsip sementara. Masih perlu materi asli: sampul tiap edisi, nomor/tema/tanggal, daftar isi, kontributor, PDF/scan, dan status distribusi.
+- Pencarian `/cari` sekarang menyuntikkan indeks dari database saat render; `public/assets/js/search-index.js` statis sudah tidak dipakai.
+- Rubrik `berita` sudah ditambahkan ke daftar kategori panel admin.
+
+## Perawatan penting
+
+- Jangan mengembalikan file statis lama dari `legacy/static/` kecuali benar-benar dibutuhkan sebagai referensi.
+- Dunia visual harus tetap zine/poster: krem kertas, tinta, merah, kuning; dark mode adalah inversi poster, bukan tema SaaS generik.
+- Domain kustom masih urusan user. Jika domain berubah, sesuaikan `SITUS.base` di `src/lib/site.ts` dan environment deploy.
+- Jika menambah kolom/tabel database, buat migrasi Drizzle dan pastikan database produksi ikut disinkronkan; auto-deploy Vercel tidak menjalankan migrasi.

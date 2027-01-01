@@ -5,7 +5,8 @@
 2. **Environment Variables**: Tambahkan semua variabel dari `.env.local` ke Vercel dashboard.
 3. **Database**: Project Neon sudah terhubung. Pastikan `DATABASE_URL` di Vercel menggunakan connection string **pooled** (`-pooler`).
 4. **Auth**: `ADMIN_PASSWORD` dan `AUTH_SECRET` harus sangat kuat.
-5. **Assets**: Pastikan folder `public` sudah berisi `assets` dan `fonts`.
+5. **Migrasi**: setelah update yang mengubah schema, sinkronkan database (`npm run db:push` atau terapkan SQL di `drizzle/`). Tabel `subscribers` dibutuhkan untuk newsletter.
+6. **Assets**: Pastikan folder `public` sudah berisi `assets` dan `fonts`.
 
 ## Langkah Deploy
 1. Push ke GitHub repository.

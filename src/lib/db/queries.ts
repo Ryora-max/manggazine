@@ -1,5 +1,5 @@
 import { db } from "./index";
-import { posts, loginAttempts } from "./schema";
+import { posts, loginAttempts, subscribers } from "./schema";
 import { eq, desc, asc, and, gte, lt, sql as dsql } from "drizzle-orm";
 import { slugify } from "../slugify";
 
@@ -73,6 +73,30 @@ export async function upsertLoginAttempt(ip: string, n: number, resetAt: Date) {
 export async function deleteLoginAttempt(ip: string) {
   if (!db) return;
   await db.delete(loginAttempts).where(eq(loginAttempts.ip, ip));
+}
+
+
+// Newsletter subscribers
+export async function createSubscriber(email: string, source = "website") {
+  if (!db) throw new Error("DB not configured");
+  const [row] = await db.insert(subscribers).values({ email, source }).returning();
+  return row;
+}
+
+export async function getSubscriberByEmail(email: string) {
+  if (!db) return null;
+  const rows = await db.select().from(subscribers).where(eq(subscribers.email, email)).limit(1);
+  return rows[0] ?? null;
+}
+
+export async function listSubscribers() {
+  if (!db) throw new Error("DB not configured");
+  return db.select().from(subscribers).orderBy(desc(subscribers.createdAt));
+}
+
+export async function deleteSubscriber(id: number) {
+  if (!db) throw new Error("DB not configured");
+  await db.delete(subscribers).where(eq(subscribers.id, id));
 }
 
 // Re-export slugify for convenience

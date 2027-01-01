@@ -28,3 +28,7 @@ coverage/
 playwright-report/
 test-results/
 .neon
+
+# Audit/capture artifacts
+tasks/shots-*/
+tasks/audit-all-report.json

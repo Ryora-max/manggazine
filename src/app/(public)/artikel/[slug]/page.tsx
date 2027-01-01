@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Image from "next/image";
 import { getPostBySlug, listPosts } from "@/lib/db/queries";
 import { KAT, SITUS, urlArtikel, urlRubrik, tglPanjang } from "@/lib/site";
 import { esc, renderIsi } from "@/lib/format";
@@ -78,7 +79,7 @@ export default async function Artikel({ params }: { params: { slug: string } }) 
         {a.gambar && (
           <div className="wrap wrap-wide">
             <figure className="art-figure">
-              <img src={imgUrl(a.gambar)} alt={esc(a.gambarAlt || a.judul)} width="1200" height="800" fetchPriority="high" decoding="async" />
+              <Image src={imgUrl(a.gambar)} alt={esc(a.gambarAlt || a.judul)} width={1200} height={800} priority sizes="(max-width: 1200px) 100vw, 1200px" />
               <span dangerouslySetInnerHTML={{ __html: burstSVG([k.label.toUpperCase(), "ZINE"], { rotate: 7 }) }} />
             </figure>
           </div>
@@ -138,7 +139,7 @@ export default async function Artikel({ params }: { params: { slug: string } }) 
               <article key={r.slug} className="card" data-kat={KAT[r.kategori].id}>
                 {r.gambar ? (
                   <a className="card-media" href={urlArtikel(r.slug)} tabIndex={-1} aria-hidden="true" aria-label={esc(r.judul)}>
-                    <img src={imgUrl(r.gambar)} alt={esc(r.judul)} width="1200" height="800" loading="lazy" decoding="async" />
+                    <Image src={imgUrl(r.gambar)} alt={esc(r.judul)} width={1200} height={800} sizes="(max-width: 760px) 100vw, 340px" />
                   </a>
                 ) : (
                   <a className="card-media card-cover" href={urlArtikel(r.slug)} tabIndex={-1} aria-hidden="true" aria-label={esc(r.judul)}>
