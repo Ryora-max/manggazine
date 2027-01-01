@@ -6,7 +6,7 @@
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const metaEmail = $('meta[name="redaksi-email"]');
-  const EMAIL_REDAKSI = (metaEmail && metaEmail.content) || "redaksi@manggazine.example";
+  const EMAIL_REDAKSI = (metaEmail && metaEmail.content) || "manggazine6@gmail.com";
 
   /* ---------- toast ---------- */
   let toastTimer;
@@ -319,63 +319,4 @@
       window.location.href = `mailto:${EMAIL_REDAKSI}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
   });
-
-  /* ---------- formulir kirim tulisan (validasi + mailto) ---------- */
-  const formKirim = $("#form-kirim");
-  if (formKirim) {
-    const aturan = {
-      nama: { cek: (v) => v.length >= 2, pesan: "Tulis nama lengkapmu (minimal 2 huruf)." },
-      email: { cek: (v) => EMAIL_RE.test(v), pesan: "Masukkan alamat email yang valid, contoh: nama@email.com." },
-      jenis: { cek: (v) => v !== "", pesan: "Pilih jenis kiriman dulu." },
-      judul: { cek: (v) => v.length >= 4, pesan: "Tulis judul tulisan (minimal 4 huruf)." },
-      pesan: { cek: (v) => v.length >= 20, pesan: "Ceritakan sedikit lebih panjang (minimal 20 huruf)." },
-    };
-    const fields = Object.keys(aturan).map((name) => ({
-      name,
-      input: formKirim.elements[name],
-      err: document.getElementById(`err-${name}`),
-      ...aturan[name],
-    })).filter((f) => f.input);
-
-    function validasi(f) {
-      const ok = f.cek((f.input.value || "").trim());
-      if (ok) {
-        f.input.removeAttribute("aria-invalid");
-        if (f.err) f.err.textContent = "";
-      } else {
-        f.input.setAttribute("aria-invalid", "true");
-        if (f.err) f.err.textContent = f.pesan;
-      }
-      return ok;
-    }
-
-    fields.forEach((f) => {
-      const evt = f.input.tagName === "SELECT" ? "change" : "input";
-      f.input.addEventListener(evt, () => {
-        if (f.input.getAttribute("aria-invalid") === "true") validasi(f);
-      });
-    });
-
-    formKirim.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const status = $("[data-status]", formKirim);
-      let pertama = null;
-      fields.forEach((f) => {
-        const ok = validasi(f);
-        if (!ok && !pertama) pertama = f.input;
-      });
-      if (pertama) {
-        if (status) status.textContent = "Masih ada isian yang perlu diperbaiki sebelum dikirim.";
-        pertama.focus();
-        return;
-      }
-      const data = Object.fromEntries(fields.map((f) => [f.name, f.input.value.trim()]));
-      const subject = `[Kirim Tulisan] ${data.jenis}: ${data.judul}`;
-      const body = `Halo Redaksi Manggazine,\n\nSaya mengirimkan tulisan untuk Manggazine.\n\nNama: ${data.nama}\nEmail: ${data.email}\nJenis kiriman: ${data.jenis}\nJudul: ${data.judul}\n\nIsi / ringkasan:\n${data.pesan}\n\nTerima kasih.`;
-      if (status)
-        status.textContent =
-          "Membuka aplikasi emailmu dengan draf tulisan. Tekan kirim di aplikasi email untuk mengirimkannya ke redaksi.";
-      window.location.href = `mailto:${EMAIL_REDAKSI}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    });
-  }
 })();

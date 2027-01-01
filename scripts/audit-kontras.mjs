@@ -46,6 +46,7 @@ const CHECKS = [
   ["/rubrik", ".card-foot", "card foot"],
 ];
 
+const BASE = process.env.SHOTS_BASE || "http://localhost:3000";
 const browser = await chromium.launch({ channel: "msedge", headless: true });
 let fail = 0;
 for (const scheme of ["light", "dark"]) {
@@ -54,7 +55,7 @@ for (const scheme of ["light", "dark"]) {
   console.log(`\n=== ${scheme.toUpperCase()} ===`);
   let cur = null;
   for (const [url, sel, label] of CHECKS) {
-    if (cur !== url) { await page.goto("http://localhost:3000" + url, { waitUntil: "domcontentloaded" }); cur = url; }
+    if (cur !== url) { await page.goto(BASE + url, { waitUntil: "domcontentloaded" }); cur = url; }
     const r = await page.evaluate((sel) => {
       const el = document.querySelector(sel);
       if (!el) return null;

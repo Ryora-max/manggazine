@@ -6,8 +6,8 @@ Dunia visual: zine/poster — krem kertas, tinta, merah, kuning; JANGAN digenera
 
 ## Daftar kerja (urutan prioritas user: semuanya)
 
-1. **Email redaksi** — WAJIB TANYA USER dulu. Placeholder `redaksi@manggazine.example` live di `SITUS.email` (src/lib/site.ts), dipakai mailto kirim tulisan + newsletter + footer. Ganti satu konstanta, deploy.
-2. **Backend formulir** — kirim tulisan (`/tentang#kirim` form-card) & newsletter (band-yellow home) saat ini `mailto:` saja (lihat README baris ~72). Rekomendasi: tabel Neon `submissions` (drizzle schema ada), route handler `/api/submissions` POST + validasi, tampil di panel admin. Newsletter: tabel `subscribers` atau layanan pihak ketiga — tanya user.
+1. ~~**Email redaksi**~~ — selesai: `SITUS.email` kini `manggazine6@gmail.com`.
+2. ~~**Backend formulir kirim tulisan**~~ — tidak jadi/obsolete: form kirim tulisan dihapus atas instruksi user; alur sekarang panduan + email langsung ke redaksi. Newsletter (band-yellow home) masih `mailto:`; bila ingin backend, tanya user apakah tabel Neon `subscribers` atau layanan pihak ketiga.
 3. **Migrasi next/image** — 12 warning `<img>` (home, rubrik, artikel, header, footer, admin). Width/height sudah ada di markup. Setelah migrasi WAJIB capture ulang semua halaman (aspek rasio/object-fit rawan berubah) + cek hero-visual.
 4. **Verifikasi lebar menengah 768/900/1024px + panel admin** — belum pernah diverifikasi visual sama sekali. Admin berbagi style.css.
 5. **Halaman arsip zine edisi cetak** — usulan: `/zine` berisi arsip edisi (cover + daftar isi). Tanya user materi edisi yang ada.

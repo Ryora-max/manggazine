@@ -70,6 +70,9 @@ function Daftar({ items }: { items: string[] }) {
 }
 
 export default function Tentang() {
+  const subjekKirim = "Kirim Tulisan - [Nama Rubrik] - [Judul Tulisan]";
+  const isiKirim = "Halo Redaksi Mangga Zine,\n\nSaya mengirimkan naskah untuk Mangga Zine.\n\nRubrik:\nJudul tulisan:\nNama lengkap penulis:\nDomisili/afiliasi:\nBiodata singkat:\nTautan Google Docs atau lampiran naskah:\nAkun media sosial:\n\nTerima kasih.";
+  const mailtoKirim = `mailto:${SITUS.email}?subject=${encodeURIComponent(subjekKirim)}&body=${encodeURIComponent(isiKirim)}`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "AboutPage",
@@ -157,49 +160,20 @@ export default function Tentang() {
             <h2 id="kirim-title" className="sec-title display">Punya cerita dari sekitarmu?</h2>
             <p>Mangga Zine menerima kiriman tulisan untuk rubrik: {KIRIM.rubrik.join(", ")}.</p>
             <ul className="kirim-list">
-              <li><span className="mono">01</span><span>Kirim naskah dalam format .doc / .docx / Google Docs ke <a href={`mailto:${SITUS.email}`}>{esc(SITUS.email)}</a>.</span></li>
+              <li><span className="mono">01</span><span>Kirim naskah dalam format .doc / .docx / Google Docs ke <a href={mailtoKirim}>{esc(SITUS.email)}</a>.</span></li>
               <li><span className="mono">02</span><span>Subjek email: Kirim Tulisan - [Nama Rubrik] - [Judul Tulisan].</span></li>
               <li><span className="mono">03</span><span>Baca panduan lengkap di bawah sebelum mengirim naskah.</span></li>
             </ul>
             <p className="kirim-ig">Atau sapa kami langsung lewat Instagram <a href={SITUS.ig} target="_blank" rel="noopener">{esc(SITUS.igHandle)} <span dangerouslySetInnerHTML={{ __html: svgUpRight }} /></a>.</p>
           </div>
-          <form className="form-card" id="form-kirim" noValidate>
-            <div className="field">
-              <label className="field-label" htmlFor="f-nama">Nama lengkap</label>
-              <input className="input" id="f-nama" name="nama" type="text" autoComplete="name" required minLength={2} aria-describedby="err-nama" />
-              <p className="field-error" id="err-nama" data-error></p>
-            </div>
-            <div className="field">
-              <label className="field-label" htmlFor="f-email">Email</label>
-              <input className="input" id="f-email" name="email" type="email" autoComplete="email" required aria-describedby="err-email" />
-              <p className="field-error" id="err-email" data-error></p>
-            </div>
-            <div className="field">
-              <label className="field-label" htmlFor="f-jenis">Jenis kiriman</label>
-              <select className="input" id="f-jenis" name="jenis" required aria-describedby="err-jenis">
-                <option value="">Pilih jenis kiriman</option>
-                <option>Surat pembaca</option>
-                <option>Opini atau esai</option>
-                <option>Info atau tip</option>
-                <option>Liputan warga</option>
-                <option>Kolaborasi kolektif</option>
-              </select>
-              <p className="field-error" id="err-jenis" data-error></p>
-            </div>
-            <div className="field">
-              <label className="field-label" htmlFor="f-judul">Judul tulisan</label>
-              <input className="input" id="f-judul" name="judul" type="text" required minLength={4} aria-describedby="err-judul" />
-              <p className="field-error" id="err-judul" data-error></p>
-            </div>
-            <div className="field">
-              <label className="field-label" htmlFor="f-pesan">Isi pesan atau ringkasan tulisan</label>
-              <textarea className="input" id="f-pesan" name="pesan" rows={6} required minLength={20} aria-describedby="err-pesan"></textarea>
-              <p className="field-error" id="err-pesan" data-error></p>
-            </div>
-            <button className="btn btn-primary btn-block" type="submit">Kirim ke Redaksi <span dangerouslySetInnerHTML={{ __html: svgArrow }} /></button>
-            <p className="form-status" role="status" data-status></p>
-            <p className="form-note mono">Formulir akan membuka aplikasi email di perangkatmu, lalu mengirimkannya ke redaksi.</p>
-          </form>
+          <aside className="mail-card" aria-labelledby="mail-redaksi-title">
+            <p className="kicker mono">Langsung ke email</p>
+            <h3 id="mail-redaksi-title" className="mail-card-title display">Kirim naskah ke redaksi.</h3>
+            <a className="mail-card-email" href={mailtoKirim}>{esc(SITUS.email)}</a>
+            <p>Gunakan subjek <strong>Kirim Tulisan - [Nama Rubrik] - [Judul Tulisan]</strong>, lalu lampirkan naskah .doc/.docx atau tautan Google Docs.</p>
+            <p>Sertakan biodata singkat, foto penulis, maksimal 3 foto pendukung beserta keterangan dan sumbernya, serta akun media sosial bila ada.</p>
+            <a className="btn btn-primary btn-block" href={mailtoKirim}>Buka aplikasi email <span dangerouslySetInnerHTML={{ __html: svgArrow }} /></a>
+          </aside>
         </div>
 
         <div className="wrap panduan">
@@ -239,7 +213,7 @@ export default function Tentang() {
 
           <h3 className="panduan-h display">7. Pengiriman</h3>
           <ol className="kirim-list">
-            <li><span className="mono">01</span><span>Naskah dikirim ke: <a href={`mailto:${SITUS.email}`}>{esc(SITUS.email)}</a></span></li>
+            <li><span className="mono">01</span><span>Naskah dikirim ke: <a href={mailtoKirim}>{esc(SITUS.email)}</a></span></li>
             <li><span className="mono">02</span><span>Subjek: Kirim Tulisan - [Nama Rubrik] - [Judul Tulisan]</span></li>
           </ol>
         </div>
