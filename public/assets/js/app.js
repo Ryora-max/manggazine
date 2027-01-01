@@ -47,6 +47,8 @@
       menuBtn.setAttribute("aria-expanded", String(open));
     };
     menuBtn.addEventListener("click", () => setOpen(menu.hidden));
+    const closeBtn = $(".menu-close", menu);
+    if (closeBtn) closeBtn.addEventListener("click", () => setOpen(false));
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !menu.hidden) {
         setOpen(false);
@@ -142,7 +144,7 @@
       } else {
         media.dataset.kat = item.kategori;
         media.append(
-          el("span", "cover-top mono", `${item.label} / MANGG(A) ZINE`),
+          el("span", "cover-top mono", `${item.label} / Manggazine`),
           el("span", "cover-word display", item.coverWord || item.label),
           el("span", "cover-mark", "★")
         );

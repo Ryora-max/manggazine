@@ -1,11 +1,11 @@
-import { KATEGORI, SITUS, HARI_INI, urlRubrik } from "@/lib/site";
+import { KATEGORI, SITUS, HARI_INI, urlRubrik, urlArtikel } from "@/lib/site";
 import { esc } from "@/lib/format";
-import { svgArrow, svgUpRight, svgSearch, svgMenu } from "@/lib/utils";
+import { svgArrow, svgUpRight, svgSearch, svgMenu, svgClose } from "@/lib/utils";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 interface HeaderProps {
   aktif?: string;
-  tickerItems?: Array<{ judul: string }>;
+  tickerItems?: Array<{ judul: string; slug: string }>;
 }
 
 export function Header({ aktif = "", tickerItems = [] }: HeaderProps) {
@@ -71,16 +71,16 @@ export function Header({ aktif = "", tickerItems = [] }: HeaderProps) {
             <div className="ticker-move">
               <div className="ticker-group">
                 {tickerItems.slice(0, 6).map((a, i) => (
-                  <span key={i} className="ticker-item">
+                  <a key={i} className="ticker-item" href={urlArtikel(a.slug)}>
                     {esc(a.judul)}
-                  </span>
+                  </a>
                 ))}
               </div>
               <div className="ticker-group" aria-hidden="true">
                 {tickerItems.slice(0, 6).map((a, i) => (
-                  <span key={i} className="ticker-item">
+                  <a key={i} className="ticker-item" href={urlArtikel(a.slug)} tabIndex={-1}>
                     {esc(a.judul)}
-                  </span>
+                  </a>
                 ))}
               </div>
             </div>
@@ -88,6 +88,9 @@ export function Header({ aktif = "", tickerItems = [] }: HeaderProps) {
         </div>
         )}
         <div id="menu-mobile" className="mobile-menu" {...({ popover: "" } as any)} aria-label="Menu navigasi">
+          <button className="menu-close" type="button" {...({ popovertarget: "menu-mobile" } as any)} aria-label="Tutup menu navigasi">
+            <span dangerouslySetInnerHTML={{ __html: svgClose }} />
+          </button>
           <nav aria-label="Navigasi seluler">
             <p className="menu-kicker mono">Jelajahi</p>
             <ul className="menu-list">

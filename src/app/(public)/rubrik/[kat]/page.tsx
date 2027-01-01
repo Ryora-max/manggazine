@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { listPosts } from "@/lib/db/queries";
 import { KAT, SITUS, urlArtikel, urlRubrik, tglPendek } from "@/lib/site";
 import { esc } from "@/lib/format";
-import { svgArrow, imgUrl } from "@/lib/utils";
+import { imgUrl } from "@/lib/utils";
 import { notFound } from "next/navigation";
 
 export async function generateMetadata({ params }: { params: { kat: string } }): Promise<Metadata> {
@@ -20,17 +20,6 @@ export default async function RubrikKat({ params }: { params: { kat: string } })
     posts = await listPosts();
   } catch {}
   const daftar = posts.filter((a) => a.kategori === k.id).sort((a, b) => b.tanggal.localeCompare(a.tanggal));
-
-  const nav = [
-    { id: "beranda", label: "Beranda", href: "/" },
-    { id: "berita", label: "Berita", href: "/rubrik" },
-    { id: "literasi", label: "Literasi", href: "/rubrik/literasi" },
-    { id: "budaya", label: "Budaya", href: "/rubrik/budaya" },
-    { id: "opini", label: "Opini", href: "/rubrik/opini" },
-    { id: "musik", label: "Musik", href: "/rubrik/musik" },
-    { id: "tentang", label: "Tentang", href: "/tentang" },
-    { id: "donasi", label: "Donasi", href: "/donasi" },
-  ];
 
   return (
     <>

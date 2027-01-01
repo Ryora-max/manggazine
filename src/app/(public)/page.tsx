@@ -60,6 +60,21 @@ export default async function Home() {
               <a href={urlArtikel(utama.slug)}>{esc(utama.judul)}</a>
             </h1>
             <p className="hero-deck">{esc(utama.ringkasan)}</p>
+            <a className="hero-visual" href={urlArtikel(utama.slug)} tabIndex={-1} aria-hidden="true" aria-label={esc(utama.judul)}>
+              {utama.gambar ? (
+                <img src={imgUrl(utama.gambar)} alt={esc(utama.judul)} width="1600" height="1000" loading="eager" decoding="async" />
+              ) : (
+                <span className="card-cover hero-visual-cover" data-kat={utama.kategori}>
+                  <span className="cover-top mono">{esc(KAT[utama.kategori].label)} / Manggazine</span>
+                  <span className="cover-word display">{esc(utama.coverWord || KAT[utama.kategori].label)}</span>
+                  <span className="cover-mark" aria-hidden="true">★</span>
+                </span>
+              )}
+              <span className="hero-visual-cap mono">
+                <span>{tglPendek(utama.tanggal)} · {esc(utama.penulis)}</span>
+                <span>{utama.baca} menit baca</span>
+              </span>
+            </a>
             <div className="hero-foot">
               <a className="btn btn-primary" href={urlArtikel(utama.slug)}>
                 Baca liputan <span dangerouslySetInnerHTML={{ __html: svgArrow }} />
@@ -139,8 +154,13 @@ export default async function Home() {
                   </a>
                 )}
                 <div className="card-body">
+                  <p className="card-meta mono">
+                    <a className="chip chip-sm" data-kat={a.kategori} href={urlRubrik(a.kategori)}>{esc(KAT[a.kategori].label)}</a>
+                    <span>{tglPendek(a.tanggal)}</span>
+                  </p>
                   <h3 className="card-title display"><a href={urlArtikel(a.slug)}>{esc(a.judul)}</a></h3>
-                  <p className="card-meta">{tglPendek(a.tanggal)} · {esc(a.penulis)}</p>
+                  <p className="card-sum">{esc(a.ringkasan)}</p>
+                  <p className="card-foot mono">{esc(a.penulis)} <span aria-hidden="true">·</span> {a.baca} menit baca</p>
                 </div>
               </article>
             ))}
@@ -159,9 +179,14 @@ export default async function Home() {
             <a className="link-arrow" href="/rubrik">Semua rubrik →</a>
           </div>
           <div className="filter-bar">
-            {Object.values(KAT).map((k) => (
-              <a key={k.id} className="chip" href={urlRubrik(k.id)}>{esc(k.label)}</a>
-            ))}
+            {Object.values(KAT).map((k) => {
+              const n = urut.filter((a) => a.kategori === k.id).length;
+              return (
+                <a key={k.id} className="chip chip-count" href={urlRubrik(k.id)}>
+                  {esc(k.label)} <span className="chip-n mono" aria-label={`${n} tulisan`}>{n}</span>
+                </a>
+              );
+            })}
           </div>
         </div>
       </section>
