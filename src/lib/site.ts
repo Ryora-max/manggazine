@@ -14,6 +14,11 @@ export const SITUS = {
 
 export const KATEGORI = [
   {
+    id: "berita",
+    label: "Berita",
+    desc: "Peristiwa aktual di Indramayu dan sekitarnya: liputan 5W+1H dari lapangan.",
+  },
+  {
     id: "kota",
     label: "Kota",
     desc: "Kehidupan sehari-hari di Indramayu: layanan publik, ruang kota, dan kebijakan yang berdampak langsung bagi warga.",

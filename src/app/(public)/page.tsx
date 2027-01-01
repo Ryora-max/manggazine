@@ -131,6 +131,7 @@ export default async function Home() {
           </header>
           <div className="filter-bar" role="group" aria-label="Saring berdasarkan rubrik">
             <button className="chip chip-btn chip-plain" type="button" data-filter="all" aria-pressed="true">Semua</button>
+            {KAT.berita && <button className="chip chip-btn" type="button" data-kat="berita" data-filter="berita" aria-pressed="false">Berita</button>}
             {KAT.kota && <button className="chip chip-btn" type="button" data-kat="kota" data-filter="kota" aria-pressed="false">Kota</button>}
             {KAT.budaya && <button className="chip chip-btn" type="button" data-kat="budaya" data-filter="budaya" aria-pressed="false">Budaya</button>}
             {KAT.musik && <button className="chip chip-btn" type="button" data-kat="musik" data-filter="musik" aria-pressed="false">Musik</button>}
