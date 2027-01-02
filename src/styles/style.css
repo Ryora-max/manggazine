@@ -219,6 +219,7 @@ a.ticker-item:hover { color: var(--red); }
 
 /* Sections & cards */
 .section { padding: var(--space-7) 0; border-bottom: 1px solid var(--line); }
+.section-compact { padding: var(--space-5) 0; }
 .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-5); margin-bottom: var(--space-5); flex-wrap: wrap; }
 .sec-head-main { display: flex; flex-direction: column; }
 .sec-title { font-size: 1.4rem; font-weight: 800; letter-spacing: -.01em; }
@@ -394,7 +395,7 @@ a.ticker-item:hover { color: var(--red); }
 .share-row { margin-top: var(--space-4); }
 .share-row a { display: inline-block; margin-right: var(--space-3); font-size: .8rem; color: var(--muted); transition: color .15s; }
 .share-row a:hover { color: var(--red); }
-.section-related { padding-top: var(--space-6); }
+.section-related { padding-top: var(--space-5); padding-bottom: var(--space-6); }
 
 /* Tentang */
 .about-hero { padding: var(--space-7) 0 var(--space-6); border-bottom: 1px solid var(--line); }
@@ -537,6 +538,7 @@ a.ticker-item:hover { color: var(--red); }
 
 /* Responsive */
 @media (max-width: 1000px) {
+  .grid, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .admin-grid { grid-template-columns: minmax(0, 1fr); }
   .admin-side { position: static; }
   .admin-list { max-height: none; }

@@ -48,7 +48,11 @@ export default async function RubrikKat({ params }: { params: { kat: string } })
           {daftar.length === 0 && (
             <div className="cari-empty">
               <h2>Belum ada tulisan di rubrik ini.</h2>
-              <p>Nanti tulisan {esc(k.label)} yang sudah diterbitkan akan muncul di sini. Untuk sekarang, jelajahi rubrik lain atau kembali ke indeks berita.</p>
+              <p>Nanti tulisan {esc(k.label)} yang sudah diterbitkan akan muncul di sini. Untuk sekarang, jelajahi rubrik lain atau kirim tulisan ke redaksi.</p>
+              <div className="band-actions">
+                <a className="btn btn-primary" href="/rubrik">Lihat indeks berita</a>
+                <a className="btn btn-outline" href="/tentang#kirim">Kirim tulisan</a>
+              </div>
             </div>
           )}
           <div className="grid grid-3" data-list data-page="6">
@@ -80,10 +84,12 @@ export default async function RubrikKat({ params }: { params: { kat: string } })
               </article>
             ))}
           </div>
-          <div className="list-foot">
-            <p className="filter-count mono" data-count aria-live="polite"></p>
-            <button className="btn btn-outline js-more" type="button" hidden>Muat lebih banyak</button>
-          </div>
+          {daftar.length > 0 && (
+            <div className="list-foot">
+              <p className="filter-count mono" data-count aria-live="polite"></p>
+              <button className="btn btn-outline js-more" type="button" hidden>Muat lebih banyak</button>
+            </div>
+          )}
         </div>
       </section>
     </>

@@ -39,6 +39,7 @@ export default async function Home() {
   const disamping = new Set([utama.slug, ...pilihan.map((a) => a.slug)]);
   const terbaru = urut.filter((a) => !disamping.has(a.slug));
   const opini = urut.filter((a) => a.kategori === "opini").slice(0, 2);
+  const rubrikTerisi = Object.values(KAT).filter((k) => urut.some((a) => a.kategori === k.id));
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -132,14 +133,9 @@ export default async function Home() {
           </header>
           <div className="filter-bar" role="group" aria-label="Saring berdasarkan rubrik">
             <button className="chip chip-btn chip-plain" type="button" data-filter="all" aria-pressed="true">Semua</button>
-            {KAT.berita && <button className="chip chip-btn" type="button" data-kat="berita" data-filter="berita" aria-pressed="false">Berita</button>}
-            {KAT.kota && <button className="chip chip-btn" type="button" data-kat="kota" data-filter="kota" aria-pressed="false">Kota</button>}
-            {KAT.budaya && <button className="chip chip-btn" type="button" data-kat="budaya" data-filter="budaya" aria-pressed="false">Budaya</button>}
-            {KAT.musik && <button className="chip chip-btn" type="button" data-kat="musik" data-filter="musik" aria-pressed="false">Musik</button>}
-            {KAT.literasi && <button className="chip chip-btn" type="button" data-kat="literasi" data-filter="literasi" aria-pressed="false">Literasi</button>}
-            {KAT.ekonomi && <button className="chip chip-btn" type="button" data-kat="ekonomi" data-filter="ekonomi" aria-pressed="false">Ekonomi</button>}
-            {KAT.pesisir && <button className="chip chip-btn" type="button" data-kat="pesisir" data-filter="pesisir" aria-pressed="false">Pesisir</button>}
-            {KAT.opini && <button className="chip chip-btn" type="button" data-kat="opini" data-filter="opini" aria-pressed="false">Opini</button>}
+            {rubrikTerisi.map((k) => (
+              <button key={k.id} className="chip chip-btn" type="button" data-kat={k.id} data-filter={k.id} aria-pressed="false">{esc(k.label)}</button>
+            ))}
           </div>
           <div className="grid grid-3" data-list data-page="6">
             {terbaru.map((a, i) => (
@@ -174,7 +170,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="rubrik-home-title">
+      <section className="section section-compact" aria-labelledby="rubrik-home-title">
         <div className="wrap">
           <div className="sec-head">
             <h2 id="rubrik-home-title" className="sec-title">Rubrik</h2>
