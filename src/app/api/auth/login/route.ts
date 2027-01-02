@@ -24,7 +24,8 @@ export async function POST(req: Request) {
     const token = await createSession();
 
     const cookieName = getSessionCookieName();
-    const cookie = `${cookieName}=${token}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${getSessionTtlSec()}`;
+    const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
+    const cookie = `${cookieName}=${token}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${getSessionTtlSec()}${secure}`;
 
     return NextResponse.json({ ok: true }, { status: 200, headers: { "set-cookie": cookie } });
   } catch {

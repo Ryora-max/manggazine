@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { KATEGORI } from "@/lib/site";
 
 interface SubscriberItem {
   id: number;
@@ -28,17 +29,6 @@ interface PostItem {
   tags: string[];
   isiTeks: string;
 }
-
-const KATEGORI_LIST = [
-  { id: "berita", label: "Berita" },
-  { id: "kota", label: "Kota" },
-  { id: "budaya", label: "Budaya" },
-  { id: "musik", label: "Musik" },
-  { id: "literasi", label: "Literasi" },
-  { id: "ekonomi", label: "Ekonomi" },
-  { id: "pesisir", label: "Pesisir" },
-  { id: "opini", label: "Opini" },
-];
 
 export default function AdminPage() {
   const [masuk, setMasuk] = useState(false);
@@ -331,7 +321,7 @@ function AdminPanel({ onLogout }: { onLogout: () => void }) {
               <div className="field">
                 <label className="field-label" htmlFor="f-kategori">Rubrik</label>
                 <select className="input" id="f-kategori" name="kategori" required>
-                  {KATEGORI_LIST.map((k) => <option key={k.id} value={k.id}>{k.label}</option>)}
+                  {KATEGORI.map((k) => <option key={k.id} value={k.id}>{k.label}</option>)}
                 </select>
               </div>
             </div>

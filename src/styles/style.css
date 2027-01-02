@@ -288,7 +288,7 @@ a.ticker-item:hover { color: var(--red); }
 .manifesto-mark { font-size: 3rem; font-weight: 900; line-height: .6; display: block; margin-bottom: var(--space-3); }
 .manifesto blockquote { font-size: 1.25rem; font-weight: 700; line-height: 1.35; margin-bottom: var(--space-4); }
 .manifesto figcaption { font-size: .7rem; opacity: .8; }
-.manifesto-en { font-size: .68rem; opacity: .7; margin-top: var(--space-2); }
+.manifesto-en { font-size: .68rem; opacity: 1; color: var(--on-red); margin-top: var(--space-2); }
 .opini-list { display: flex; flex-direction: column; gap: var(--space-5); }
 .opini-item { display: flex; gap: var(--space-4); padding-bottom: var(--space-5); border-bottom: 1px solid var(--line); }
 .opini-no { color: var(--red); font-weight: 700; flex-shrink: 0; }
@@ -404,7 +404,15 @@ a.ticker-item:hover { color: var(--red); }
 .about-title mark { background: var(--yellow-fill); color: var(--on-yellow); padding: 0 4px; }
 .about-lead { color: var(--muted); font-size: .98rem; margin-bottom: var(--space-3); max-width: 64ch; line-height: 1.6; }
 .about-lead a { color: var(--red); }
-.about-art, .about-card, .about-en { display: none; }
+.about-en { display: none; }
+.about-art { position: relative; display: grid; place-items: center; min-height: 320px; }
+.about-card { width: min(100%, 320px); background: var(--ink); color: var(--paper); padding: var(--space-6); border: 1.5px solid var(--ink); box-shadow: 8px 8px 0 var(--red-fill); transform: rotate(1.2deg); }
+.about-brand { display: block; font-family: "Newsreader", Georgia, serif; font-size: 2.25rem; font-weight: 800; line-height: .95; text-transform: uppercase; margin-bottom: var(--space-3); }
+.about-card > p { color: var(--gold); }
+.about-card-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-5); }
+.about-card-tags li { border: 1px solid currentColor; padding: 4px 7px; font-size: .65rem; }
+.about-art .seal { position: absolute; right: 0; bottom: 0; width: 112px; transform: rotate(-10deg); }
+.about-art .seal svg { width: 100%; height: auto; filter: drop-shadow(4px 4px 0 rgba(26,26,26,.18)); }
 .nilai-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-5); }
 .nilai { border-top: 2px solid var(--ink); padding-top: var(--space-3); }
 .nilai-no { color: var(--red); font-weight: 700; }
@@ -442,7 +450,7 @@ a.ticker-item:hover { color: var(--red); }
 /* Donasi */
 .donasi-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: var(--space-6); align-items: start; }
 .donasi-cta { background: var(--ink); color: var(--paper); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); font-size: .9rem; }
-.donasi-cta a:not(.btn) { color: var(--gold); transition: opacity .15s; }
+.donasi-cta a:not(.btn) { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; transition: opacity .15s; }
 .donasi-cta a:hover { opacity: .85; }
 .donasi-cta-kicker { color: var(--gold); }
 .donasi-note { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--line); }
