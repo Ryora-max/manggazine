@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import { KATEGORI, SITUS, urlRubrik, AGENDA, NILAI } from "@/lib/site";
 import { esc } from "@/lib/format";
 import { sealSVG, svgArrow, svgUpRight } from "@/lib/utils";
@@ -95,7 +96,7 @@ export default function Tentang() {
             <p className="about-lead">Selama ini Mangga Zine beroperasi 100% mandiri dan nonkomersial. Kami ingin terus hadir secara rutin melalui program-program kolektif. Dukungan pembaca membantu kerja ini berlanjut; Anda bisa menopangnya dengan <a href="/donasi">memberikan donasi</a>.</p>
             <p className="about-en mono">Fringe voices sustaining resistance — a collective from mango city.</p>
             <div className="band-actions">
-              <a className="btn btn-accent" href="/rubrik">Baca berita terbaru <span dangerouslySetInnerHTML={{ __html: svgArrow }} /></a>
+              <Link className="btn btn-accent" href="/rubrik">Baca berita terbaru <span dangerouslySetInnerHTML={{ __html: svgArrow }} /></Link>
               <a className="btn btn-line" href="#kirim">Kirim tulisan</a>
               <a className="btn btn-line" href="/donasi">Dukung Mangga Zine</a>
             </div>

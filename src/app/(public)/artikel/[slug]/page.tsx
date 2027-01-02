@@ -1,13 +1,17 @@
 import { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { getPostBySlug, listPosts } from "@/lib/db/queries";
 import { KAT, SITUS, urlArtikel, urlRubrik, tglPanjang } from "@/lib/site";
 import { esc, renderIsi } from "@/lib/format";
 import { burstSVG, shareBtns, svgArrow, imgUrl } from "@/lib/utils";
 import { notFound } from "next/navigation";
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const a = await getPostBySlug(params.slug);
+type ArtikelParams = Promise<{ slug: string }>;
+
+export async function generateMetadata({ params }: { params: ArtikelParams }): Promise<Metadata> {
+  const { slug } = await params;
+  const a = await getPostBySlug(slug);
   if (!a) return { title: "Artikel tidak ditemukan" };
 
   const ogImage = a.gambar
@@ -35,8 +39,9 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default async function Artikel({ params }: { params: { slug: string } }) {
-  const a = await getPostBySlug(params.slug);
+export default async function Artikel({ params }: { params: ArtikelParams }) {
+  const { slug } = await params;
+  const a = await getPostBySlug(slug);
   if (!a) notFound();
 
   const k = KAT[a.kategori];
@@ -58,7 +63,7 @@ export default async function Artikel({ params }: { params: { slug: string } }) 
         <header className="art-head">
           <div className="wrap wrap-narrow">
             <nav className="crumb mono" aria-label="Breadcrumb">
-              <a href="/">Beranda</a><span aria-hidden="true">/</span><a href={urlRubrik(k.id)}>{esc(k.label)}</a><span aria-hidden="true">/</span><span aria-current="page">{esc(a.judul)}</span>
+              <Link href="/">Beranda</Link><span aria-hidden="true">/</span><a href={urlRubrik(k.id)}>{esc(k.label)}</a><span aria-hidden="true">/</span><span aria-current="page">{esc(a.judul)}</span>
             </nav>
             <div className="card-meta art-meta">
               <a className="chip" data-kat={k.id} href={urlRubrik(k.id)}>{esc(k.label)}</a>

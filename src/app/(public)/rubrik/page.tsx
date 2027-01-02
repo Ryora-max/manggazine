@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { listPosts } from "@/lib/db/queries";
 import { KAT, SITUS, urlArtikel, urlRubrik, tglPendek } from "@/lib/site";
 import { esc } from "@/lib/format";
@@ -33,7 +34,7 @@ export default async function RubrikIndex() {
         <div className="wrap">
           <h2 id="daftar-title" className="sr-only">Daftar berita Indeks Berita</h2>
           <nav className="filter-bar" aria-label="Pilih rubrik">
-            <a className="chip chip-btn chip-plain" href="/rubrik" aria-current="page">Semua</a>
+            <Link className="chip chip-btn chip-plain" href="/rubrik" aria-current="page">Semua</Link>
             {rubrikTerisi.map((kat) => (
               <a key={kat.id} className="chip chip-btn" data-kat={kat.id} href={urlRubrik(kat.id)}>{esc(kat.label)}</a>
             ))}

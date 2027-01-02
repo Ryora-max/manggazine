@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { listPosts } from "@/lib/db/queries";
@@ -28,8 +29,8 @@ export default async function NotFound() {
             <h1 className="rub-title display">Halaman ini tidak ada di lapak kami.</h1>
             <p className="rub-desc">Tautan mungkin sudah berubah atau salah ketik. Kembali ke beranda, atau telusuri berita terbaru.</p>
             <div className="band-actions">
-              <a className="btn btn-primary" href="/">Ke beranda</a>
-              <a className="btn btn-outline" href="/rubrik">Semua berita</a>
+              <Link className="btn btn-primary" href="/">Ke beranda</Link>
+              <Link className="btn btn-outline" href="/rubrik">Semua berita</Link>
             </div>
           </div>
         </section>

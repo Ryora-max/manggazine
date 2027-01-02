@@ -49,10 +49,13 @@ function normalIsi(body: Record<string, unknown>) {
     return isi;
 }
 
-export async function PUT(req: Request, { params }: { params: { slug: string } }) {
+type SlugParams = Promise<{ slug: string }>;
+
+export async function PUT(req: Request, { params }: { params: SlugParams }) {
   if (!(await isAuthenticated())) return NextResponse.json({ ok: false }, { status: 401 });
   try {
-    const slugLama = slugify(params.slug);
+    const { slug: slugParam } = await params;
+    const slugLama = slugify(slugParam);
     const lama = await getPostBySlug(slugLama);
     if (!lama) return NextResponse.json({ ok: false }, { status: 404 });
     const body = await req.json();
@@ -96,11 +99,12 @@ export async function PUT(req: Request, { params }: { params: { slug: string } }
   }
 }
 
-export async function DELETE(req: Request, { params }: { params: { slug: string } }) {
+export async function DELETE(req: Request, { params }: { params: SlugParams }) {
   if (!(await isAuthenticated())) return NextResponse.json({ ok: false }, { status: 401 });
   const semua = await listPosts();
   if (semua.length <= 1) return NextResponse.json({ ok: false, error: "Tidak bisa menghapus tulisan terakhir." }, { status: 400 });
-  const slug = slugify(params.slug);
+  const { slug: slugParam } = await params;
+  const slug = slugify(slugParam);
   const lama = await getPostBySlug(slug);
   if (!lama) return NextResponse.json({ ok: false, error: "Tulisan tidak ditemukan." }, { status: 404 });
 

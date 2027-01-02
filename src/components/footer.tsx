@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { KATEGORI, SITUS, TAHUN, urlRubrik } from "@/lib/site";
 import { esc } from "@/lib/format";
 import { svgUpRight } from "@/lib/utils";
@@ -12,10 +13,10 @@ export function Footer({ rubrikItems = KATEGORI }: FooterProps) {
     <footer className="site-foot">
       <div className="wrap foot-grid">
         <div className="foot-brand">
-          <a className="brand brand-foot" href="/" aria-label={`${esc(SITUS.nama)} — beranda`}>
+          <Link className="brand brand-foot" href="/" aria-label={`${esc(SITUS.nama)} — beranda`}>
             <Image src="/logo.png" alt="Manggazine" width={28} height={28} className="brand-logo" />
             <span className="brand-word" aria-hidden="true">Manggazine</span>
-          </a>
+          </Link>
           <p>
             Kolektif zine dan media warga dari Kota Mangga, Indramayu. Kami menuliskan apa yang dilupakan pusat, merawat ingatan, dan mengedarkan bacaan dari tangan ke tangan.
           </p>

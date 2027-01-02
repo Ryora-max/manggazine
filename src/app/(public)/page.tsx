@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { listPosts } from "@/lib/db/queries";
 import { KAT, SITUS, urlArtikel, urlRubrik, tglPendek, AGENDA } from "@/lib/site";
 import { burstSVG, sealSVG, svgArrow, imgUrl } from "@/lib/utils";
@@ -174,7 +175,7 @@ export default async function Home() {
         <div className="wrap">
           <div className="sec-head">
             <h2 id="rubrik-home-title" className="sec-title">Rubrik</h2>
-            <a className="link-arrow" href="/rubrik">Semua rubrik →</a>
+            <Link className="link-arrow" href="/rubrik">Semua rubrik →</Link>
           </div>
           <div className="filter-bar">
             {Object.values(KAT).map((k) => {

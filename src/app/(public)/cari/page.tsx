@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import { listPosts } from "@/lib/db/queries";
 import { KAT, tglPendek, urlArtikel, urlRubrik } from "@/lib/site";
 import { svgSearch } from "@/lib/utils";
@@ -62,7 +63,7 @@ export default async function Cari() {
           <p className="filter-count mono" id="cari-info" aria-live="polite"></p>
           <div className="grid grid-3" id="hasil-cari"></div>
           <noscript>
-            <p className="cari-noscript">Aktifkan JavaScript untuk menggunakan pencarian, atau buka <a href="/rubrik">indeks berita</a>.</p>
+            <p className="cari-noscript">Aktifkan JavaScript untuk menggunakan pencarian, atau buka <Link href="/rubrik">indeks berita</Link>.</p>
           </noscript>
         </div>
       </section>

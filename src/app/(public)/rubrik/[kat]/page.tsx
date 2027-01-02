@@ -1,19 +1,24 @@
 import { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { listPosts } from "@/lib/db/queries";
 import { KAT, SITUS, urlArtikel, urlRubrik, tglPendek } from "@/lib/site";
 import { esc } from "@/lib/format";
 import { imgUrl } from "@/lib/utils";
 import { notFound } from "next/navigation";
 
-export async function generateMetadata({ params }: { params: { kat: string } }): Promise<Metadata> {
-  const k = KAT[params.kat];
+type RubrikParams = Promise<{ kat: string }>;
+
+export async function generateMetadata({ params }: { params: RubrikParams }): Promise<Metadata> {
+  const { kat } = await params;
+  const k = KAT[kat];
   if (!k) return { title: "Rubrik tidak ditemukan" };
   return { title: `Rubrik ${k.label}`, description: k.desc };
 }
 
-export default async function RubrikKat({ params }: { params: { kat: string } }) {
-  const k = KAT[params.kat];
+export default async function RubrikKat({ params }: { params: RubrikParams }) {
+  const { kat } = await params;
+  const k = KAT[kat];
   if (!k) notFound();
 
   let posts: any[] = [];
@@ -38,7 +43,7 @@ export default async function RubrikKat({ params }: { params: { kat: string } })
         <div className="wrap">
           <h2 id="daftar-title" className="sr-only">Daftar berita {esc(k.label)}</h2>
           <nav className="filter-bar" aria-label="Pilih rubrik">
-            <a className="chip chip-btn chip-plain" href="/rubrik">Semua</a>
+            <Link className="chip chip-btn chip-plain" href="/rubrik">Semua</Link>
             {rubrikTerisi.map((kat) => (
               <a key={kat.id} className="chip chip-btn" data-kat={kat.id} href={urlRubrik(kat.id)} aria-current={kat.id === k.id ? "page" : undefined}>
                 {esc(kat.label)}
@@ -50,7 +55,7 @@ export default async function RubrikKat({ params }: { params: { kat: string } })
               <h2>Belum ada tulisan di rubrik ini.</h2>
               <p>Nanti tulisan {esc(k.label)} yang sudah diterbitkan akan muncul di sini. Untuk sekarang, jelajahi rubrik lain atau kirim tulisan ke redaksi.</p>
               <div className="band-actions">
-                <a className="btn btn-primary" href="/rubrik">Lihat indeks berita</a>
+                <Link className="btn btn-primary" href="/rubrik">Lihat indeks berita</Link>
                 <a className="btn btn-outline" href="/tentang#kirim">Kirim tulisan</a>
               </div>
             </div>
